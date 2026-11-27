@@ -114,38 +114,38 @@ export default function TicTacToe() {
     <div className="flex-1 flex flex-col md:flex-row min-h-0 select-none">
       {/* Settings Side Panel */}
       <div className={`w-full md:w-80 border-b md:border-b-0 md:border-l p-4.5 flex flex-col gap-4 overflow-y-auto order-1 md:order-2 ${
-        isDarkMode ? 'border-white/5 bg-zinc-950/20' : 'border-black/5 bg-white/30'
+        isDarkMode ? 'border-white/5 bg-zinc-950/20' : 'border-black/5 bg-white/40'
       }`}>
         <div className="flex flex-col">
-          <span className="text-xs font-bold text-amber-500 uppercase tracking-wider">Project 4 Showcase</span>
+          <span className="text-xs font-bold text-amber-600 dark:text-amber-500 uppercase tracking-wider">Project 4 Showcase</span>
           <h2 className="text-sm font-bold text-gray-900 dark:text-white my-0.5">Tic Tac Toe Arena</h2>
-          <span className="text-[10px] text-gray-400 font-mono">React, JavaScript, Minimax AI</span>
+          <span className="text-[10px] text-gray-600 dark:text-gray-400 font-mono">React, JavaScript, Minimax AI</span>
         </div>
 
-        <p className="text-[11px] text-gray-500 leading-normal">
+        <p className="text-[11px] text-gray-700 dark:text-gray-300 leading-normal">
           Interactive Tic Tac Toe game. Challenge an unbeatable Smart AI opponent engineered with optimal Minimax game tree decision algorithms.
         </p>
 
         {/* AI Opponent Info Card */}
-        <div className="flex flex-col gap-2 p-3 rounded-xl border border-amber-500/20 bg-amber-500/5">
+        <div className="flex flex-col gap-2 p-3 rounded-xl border border-amber-500/20 bg-amber-500/10 dark:bg-amber-500/5">
           <div className="flex items-center gap-2 text-amber-600 dark:text-amber-400">
             <Cpu size={14} />
             <span className="text-xs font-bold">Smart Minimax AI</span>
           </div>
-          <p className="text-[10px] text-gray-500 leading-relaxed">
+          <p className="text-[10px] text-gray-700 dark:text-gray-300 leading-relaxed">
             Calculates every branch of possible future board states to play optimal, unbeatable counter-moves.
           </p>
-          <div className="flex items-center justify-between text-[10px] text-gray-400 pt-1 border-t border-amber-500/10">
-            <span>Player: <strong className="text-indigo-400">X (You)</strong></span>
-            <span>AI: <strong className="text-rose-400">O (Minimax)</strong></span>
+          <div className="flex items-center justify-between text-[10px] text-gray-600 dark:text-gray-400 pt-1 border-t border-amber-500/10">
+            <span>Player: <strong className="text-indigo-600 dark:text-indigo-400">X (You)</strong></span>
+            <span>AI: <strong className="text-rose-600 dark:text-rose-400">O (Minimax)</strong></span>
           </div>
         </div>
 
         {/* Reset Action */}
-        <div className="flex-1 flex flex-col justify-end pt-4 border-t border-white/5 gap-2">
+        <div className="flex-1 flex flex-col justify-end pt-4 border-t border-black/5 dark:border-white/5 gap-2">
           <button 
             onClick={resetGame}
-            className="w-full py-2 rounded-lg bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-xs font-bold border border-transparent hover:border-amber-500/20 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+            className="w-full py-2 rounded-lg bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-xs font-bold text-gray-800 dark:text-gray-200 border border-transparent hover:border-amber-500/20 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
           >
             <RotateCcw size={12} />
             Reset Arena
@@ -154,11 +154,13 @@ export default function TicTacToe() {
       </div>
 
       {/* 3x3 Game Board Grid */}
-      <div className="flex-1 min-h-[300px] md:min-h-0 bg-black/35 flex items-center justify-center p-6 order-2 md:order-1">
+      <div className={`flex-1 min-h-[300px] md:min-h-0 flex items-center justify-center p-6 order-2 md:order-1 ${
+        isDarkMode ? 'bg-black/35' : 'bg-slate-100/60'
+      }`}>
         <div className="flex flex-col gap-4 items-center">
           {/* Status Alert Badge */}
           <div className={`px-4 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 ${
-            winner ? 'bg-emerald-500/20 text-emerald-500 border border-emerald-500/30' : isDraw ? 'bg-gray-500/20 text-gray-400 border border-gray-500/30' : 'bg-blue-500/10 text-blue-400'
+            winner ? 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30' : isDraw ? 'bg-gray-500/20 text-gray-700 dark:text-gray-300 border border-gray-500/30' : 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20'
           }`}>
             {winner ? (
               <>
@@ -170,25 +172,29 @@ export default function TicTacToe() {
               </>
             ) : (
               <>
-                <Cpu size={14} className={isXNext ? '' : 'animate-pulse text-amber-400'} /> 
+                <Cpu size={14} className={isXNext ? '' : 'animate-pulse text-amber-500'} /> 
                 {isXNext ? 'Your Turn (X)' : 'AI is Thinking... (O)'}
               </>
             )}
           </div>
 
           {/* Grid board */}
-          <div className="grid grid-cols-3 gap-2.5 bg-zinc-800/20 p-2.5 rounded-2xl border border-white/5">
+          <div className={`grid grid-cols-3 gap-2.5 p-2.5 rounded-2xl border ${
+            isDarkMode ? 'bg-zinc-800/20 border-white/5' : 'bg-white border-slate-200 shadow-md'
+          }`}>
             {board.map((cell, idx) => (
               <button
                 key={idx}
                 onClick={() => handleClick(idx)}
                 className={`w-18 h-18 sm:w-20 sm:h-20 rounded-xl text-3xl font-extrabold flex items-center justify-center transition-all ${
                   cell === 'X' 
-                    ? 'text-indigo-400 bg-indigo-500/5' 
+                    ? 'text-indigo-600 dark:text-indigo-400 bg-indigo-500/10' 
                     : cell === 'O' 
-                    ? 'text-rose-400 bg-rose-500/5' 
-                    : 'hover:bg-white/5 cursor-pointer bg-black/25'
-                } border border-white/5 shadow-md`}
+                    ? 'text-rose-600 dark:text-rose-400 bg-rose-500/10' 
+                    : isDarkMode
+                    ? 'hover:bg-white/5 cursor-pointer bg-black/25 border-white/5'
+                    : 'hover:bg-slate-100 cursor-pointer bg-slate-50 border-slate-200'
+                } border shadow-sm`}
               >
                 {cell}
               </button>

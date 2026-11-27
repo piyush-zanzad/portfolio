@@ -46,7 +46,7 @@ export default function Launchpad() {
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           className={`w-full pl-9 pr-4 py-1 rounded-lg text-xs outline-none focus:ring-1 focus:ring-blue-500 border ${
-            isDarkMode ? 'bg-zinc-900/60 border-zinc-800 text-white' : 'bg-gray-100/60 border-gray-200 text-gray-800'
+            isDarkMode ? 'bg-zinc-900/60 border-zinc-800 text-white' : 'bg-white border-slate-300 text-gray-900 shadow-sm'
           }`}
           autoFocus
         />
@@ -65,11 +65,11 @@ export default function Launchpad() {
           >
             {/* Round Glass tech logo */}
             <div className={`w-14 h-14 rounded-2xl flex items-center justify-center text-3xl shadow border transition-all group-hover:scale-105 group-hover:shadow-md ${
-              isDarkMode ? 'bg-zinc-900/70 border-white/5' : 'bg-white border-black/5'
+              isDarkMode ? 'bg-zinc-900/70 border-white/5' : 'bg-white border-slate-200'
             }`}>
               {tech.icon}
             </div>
-            <span className="text-[11px] font-semibold tracking-wide">{tech.name}</span>
+            <span className="text-[11px] font-semibold tracking-wide text-gray-900 dark:text-gray-100">{tech.name}</span>
           </button>
         ))}
       </div>
@@ -83,22 +83,20 @@ export default function Launchpad() {
           <div 
             onClick={(e) => e.stopPropagation()}
             className={`w-full max-w-[380px] rounded-2xl border p-5 shadow-2xl flex flex-col gap-4 relative animate-fade-in ${
-              isDarkMode ? 'bg-zinc-900 border-white/10 text-white shadow-black/80' : 'bg-white border-black/10 text-gray-800'
+              isDarkMode ? 'bg-zinc-900 border-white/10 text-white shadow-black/80' : 'bg-white border-slate-200 text-gray-900'
             }`}
           >
             {/* Close */}
             <button 
               onClick={() => setSelectedTech(null)}
-              className={`absolute top-4 right-4 p-1 rounded-full hover:bg-black/5 dark:hover:bg-white/5 ${
-                isDarkMode ? 'text-gray-400' : 'text-gray-500'
-              }`}
+              className="absolute top-4 right-4 p-1 rounded-full hover:bg-black/5 dark:hover:bg-white/5 text-gray-500 dark:text-gray-400 cursor-pointer"
             >
               <X size={15} />
             </button>
 
             <div className="flex gap-4 items-center">
               <div className={`w-14 h-14 rounded-2xl flex items-center justify-center text-3xl shadow border ${
-                isDarkMode ? 'bg-zinc-950 border-white/5' : 'bg-slate-50 border-black/5'
+                isDarkMode ? 'bg-zinc-950 border-white/5' : 'bg-slate-50 border-slate-200'
               }`}>
                 {selectedTech.icon}
               </div>
@@ -110,7 +108,7 @@ export default function Launchpad() {
               </div>
             </div>
 
-            <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
+            <p className="text-xs text-gray-700 dark:text-gray-300 leading-relaxed">
               {selectedTech.desc}
             </p>
           </div>

@@ -297,12 +297,12 @@ export default function RubiksCube() {
         isDarkMode ? 'border-white/5 bg-zinc-950/45' : 'border-black/5 bg-white/45'
       }`}>
         <div className="flex flex-col">
-          <span className="text-xs font-bold text-indigo-500 uppercase tracking-wider">Project 1 Showcase</span>
+          <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">Project 1 Showcase</span>
           <h2 className="text-sm font-bold text-gray-900 dark:text-white my-0.5">3D Rubik's Cube Solver</h2>
-          <span className="text-[10px] text-gray-400 font-mono">React Three Fiber, GSAP, CSS</span>
+          <span className="text-[10px] text-gray-600 dark:text-gray-400 font-mono">React Three Fiber, GSAP, CSS</span>
         </div>
 
-        <p className="text-[11px] text-gray-500 leading-normal">
+        <p className="text-[11px] text-gray-700 dark:text-gray-300 leading-normal">
           Interactive digital twin of a Rubik's Cube. Scramble it randomly, make manual turns, or trigger the reverse solve routine using GSAP timelines.
         </p>
 
@@ -311,14 +311,14 @@ export default function RubiksCube() {
           <button 
             onClick={scramble}
             disabled={isRotating}
-            className="flex-1 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-semibold flex items-center justify-center gap-1.5 shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
+            className="flex-1 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-semibold flex items-center justify-center gap-1.5 shadow-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
           >
             <RotateCcw size={12} /> Scramble
           </button>
           <button 
             onClick={autoSolve}
             disabled={isRotating || history.length === 0}
-            className="flex-1 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold flex items-center justify-center gap-1.5 shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
+            className="flex-1 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold flex items-center justify-center gap-1.5 shadow-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
           >
             <Play size={12} /> Auto Solve
           </button>
@@ -326,32 +326,32 @@ export default function RubiksCube() {
 
         {/* Manual face turn buttons grid */}
         <div className="flex flex-col gap-2">
-          <span className="text-[9px] font-bold uppercase tracking-wider text-gray-500">Manual Layer Controls</span>
+          <span className="text-[9px] font-bold uppercase tracking-wider text-gray-700 dark:text-gray-400">Manual Layer Controls</span>
           
           <div className="grid grid-cols-3 gap-1.5">
-            <button onClick={rotateU} disabled={isRotating} className="py-1 rounded bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[10px] font-bold disabled:opacity-50">U (Top)</button>
-            <button onClick={rotateR} disabled={isRotating} className="py-1 rounded bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[10px] font-bold disabled:opacity-50">R (Right)</button>
-            <button onClick={rotateF} disabled={isRotating} className="py-1 rounded bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[10px] font-bold disabled:opacity-50">F (Front)</button>
+            <button onClick={rotateU} disabled={isRotating} className="py-1 rounded bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[10px] font-bold text-gray-800 dark:text-gray-200 disabled:opacity-50 cursor-pointer">U (Top)</button>
+            <button onClick={rotateR} disabled={isRotating} className="py-1 rounded bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[10px] font-bold text-gray-800 dark:text-gray-200 disabled:opacity-50 cursor-pointer">R (Right)</button>
+            <button onClick={rotateF} disabled={isRotating} className="py-1 rounded bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[10px] font-bold text-gray-800 dark:text-gray-200 disabled:opacity-50 cursor-pointer">F (Front)</button>
             
-            <button onClick={rotateUi} disabled={isRotating} className="py-1 rounded bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[10px] font-bold disabled:opacity-50">U'</button>
-            <button onClick={rotateRi} disabled={isRotating} className="py-1 rounded bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[10px] font-bold disabled:opacity-50">R'</button>
-            <button onClick={rotateFi} disabled={isRotating} className="py-1 rounded bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[10px] font-bold disabled:opacity-50">F'</button>
+            <button onClick={rotateUi} disabled={isRotating} className="py-1 rounded bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[10px] font-bold text-gray-800 dark:text-gray-200 disabled:opacity-50 cursor-pointer">U'</button>
+            <button onClick={rotateRi} disabled={isRotating} className="py-1 rounded bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[10px] font-bold text-gray-800 dark:text-gray-200 disabled:opacity-50 cursor-pointer">R'</button>
+            <button onClick={rotateFi} disabled={isRotating} className="py-1 rounded bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[10px] font-bold text-gray-800 dark:text-gray-200 disabled:opacity-50 cursor-pointer">F'</button>
 
-            <button onClick={rotateD} disabled={isRotating} className="py-1 rounded bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[10px] font-bold disabled:opacity-50">D (Bottom)</button>
-            <button onClick={rotateL} disabled={isRotating} className="py-1 rounded bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[10px] font-bold disabled:opacity-50">L (Left)</button>
-            <button onClick={rotateB} disabled={isRotating} className="py-1 rounded bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[10px] font-bold disabled:opacity-50">B (Back)</button>
+            <button onClick={rotateD} disabled={isRotating} className="py-1 rounded bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[10px] font-bold text-gray-800 dark:text-gray-200 disabled:opacity-50 cursor-pointer">D (Bottom)</button>
+            <button onClick={rotateL} disabled={isRotating} className="py-1 rounded bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[10px] font-bold text-gray-800 dark:text-gray-200 disabled:opacity-50 cursor-pointer">L (Left)</button>
+            <button onClick={rotateB} disabled={isRotating} className="py-1 rounded bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[10px] font-bold text-gray-800 dark:text-gray-200 disabled:opacity-50 cursor-pointer">B (Back)</button>
             
-            <button onClick={rotateDi} disabled={isRotating} className="py-1 rounded bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[10px] font-bold disabled:opacity-50">D'</button>
-            <button onClick={rotateLi} disabled={isRotating} className="py-1 rounded bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[10px] font-bold disabled:opacity-50">L'</button>
-            <button onClick={rotateBi} disabled={isRotating} className="py-1 rounded bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[10px] font-bold disabled:opacity-50">B'</button>
+            <button onClick={rotateDi} disabled={isRotating} className="py-1 rounded bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[10px] font-bold text-gray-800 dark:text-gray-200 disabled:opacity-50 cursor-pointer">D'</button>
+            <button onClick={rotateLi} disabled={isRotating} className="py-1 rounded bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[10px] font-bold text-gray-800 dark:text-gray-200 disabled:opacity-50 cursor-pointer">L'</button>
+            <button onClick={rotateBi} disabled={isRotating} className="py-1 rounded bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[10px] font-bold text-gray-800 dark:text-gray-200 disabled:opacity-50 cursor-pointer">B'</button>
           </div>
         </div>
 
         {/* History / Move Log */}
-        <div className="flex-1 flex flex-col min-h-0 border-t border-white/5 pt-2">
-          <span className="text-[9px] font-bold uppercase tracking-wider text-gray-500">Scramble Log ({history.length} moves)</span>
+        <div className="flex-1 flex flex-col min-h-0 border-t border-black/5 dark:border-white/5 pt-2">
+          <span className="text-[9px] font-bold uppercase tracking-wider text-gray-700 dark:text-gray-400">Scramble Log ({history.length} moves)</span>
           <div className={`flex-1 overflow-y-auto p-2 rounded-lg mt-1.5 font-mono text-[10px] leading-relaxed break-all max-h-24 md:max-h-none border ${
-            isDarkMode ? 'bg-black/20 border-white/5 text-gray-300' : 'bg-gray-50/50 border-black/5 text-gray-600'
+            isDarkMode ? 'bg-black/20 border-white/5 text-gray-300' : 'bg-white border-slate-200 text-gray-800'
           }`}>
             {history.length === 0 ? (
               <span className="text-gray-400 italic">No turns logged yet.</span>

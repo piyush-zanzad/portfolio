@@ -219,7 +219,7 @@ export default function Gallery() {
         isDarkMode ? 'border-white/5 bg-black/10' : 'border-black/5 bg-gray-100/50'
       }`}>
         <span className={`text-[10px] font-bold uppercase tracking-wider px-1 sm:px-2.5 mb-2 block truncate ${
-          isDarkMode ? 'text-gray-500' : 'text-gray-400'
+          isDarkMode ? 'text-gray-400' : 'text-gray-500'
         }`}>
           <span className="hidden sm:inline">Photos</span>
         </span>
@@ -257,7 +257,7 @@ export default function Gallery() {
               <PhotoIcon size={30} />
             </div>
             <h3 className="text-sm font-bold text-gray-800 dark:text-gray-200">No Photos in this Category</h3>
-            <p className="text-xs text-gray-400 dark:text-gray-500 max-w-sm mt-1.5 leading-relaxed">
+            <p className="text-xs text-gray-500 dark:text-gray-400 max-w-sm mt-1.5 leading-relaxed">
               No photos or project screenshots available in this section.
             </p>
           </div>
@@ -268,7 +268,7 @@ export default function Gallery() {
                 key={photo.id}
                 onClick={() => handleOpenPhoto(photo)}
                 className={`group overflow-hidden rounded-xl border cursor-pointer transition-all hover:scale-[1.02] hover:shadow-lg flex flex-col ${
-                  isDarkMode ? 'border-white/5 bg-black/25' : 'border-black/5 bg-white/60 shadow-sm'
+                  isDarkMode ? 'border-white/5 bg-black/25' : 'border-slate-200 bg-white shadow-sm'
                 }`}
               >
                 {/* Thumbnail card with object-contain so certificates are not cropped */}
@@ -281,8 +281,8 @@ export default function Gallery() {
                   />
                 </div>
                 <div className="p-3">
-                  <h3 className="text-[11px] font-bold text-gray-800 dark:text-gray-200 truncate">{photo.title}</h3>
-                  <p className="text-[9px] text-gray-400 dark:text-gray-500 mt-1 truncate">{photo.desc}</p>
+                  <h3 className="text-[11px] font-bold text-gray-900 dark:text-gray-100 truncate">{photo.title}</h3>
+                  <p className="text-[9px] text-gray-600 dark:text-gray-400 mt-1 truncate">{photo.desc}</p>
                 </div>
               </div>
             ))}

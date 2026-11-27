@@ -69,32 +69,32 @@ export default function FinanceDashboard() {
     <div className="flex-1 flex flex-col min-h-0 select-none overflow-y-auto">
       {/* Upper stats summary */}
       <div className={`p-4 border-b flex flex-wrap gap-4 items-center justify-between shrink-0 ${
-        isDarkMode ? 'border-white/5 bg-zinc-950/20' : 'border-black/5 bg-white/30'
+        isDarkMode ? 'border-white/5 bg-zinc-950/20' : 'border-black/5 bg-white/40'
       }`}>
         <div className="flex flex-col">
-          <span className="text-xs font-bold text-emerald-500 uppercase tracking-wider">Project 3 Showcase</span>
+          <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">Project 3 Showcase</span>
           <h2 className="text-sm font-bold text-gray-900 dark:text-white my-0.5">Personal Finance Dashboard</h2>
-          <span className="text-[10px] text-gray-400 font-mono">React, Node.js, Recharts</span>
+          <span className="text-[10px] text-gray-600 dark:text-gray-400 font-mono">React, Node.js, Recharts</span>
         </div>
 
         {/* Small stats cards */}
         <div className="flex gap-4.5">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-500">
+            <div className="w-8 h-8 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
               <Wallet size={16} />
             </div>
             <div className="flex flex-col">
-              <span className="text-[9px] text-gray-400 font-semibold uppercase">Total Balance</span>
+              <span className="text-[9px] text-gray-600 dark:text-gray-400 font-semibold uppercase">Total Balance</span>
               <span className="text-xs font-bold text-gray-900 dark:text-white">$5,420.00</span>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-full bg-rose-500/10 flex items-center justify-center text-rose-500">
+            <div className="w-8 h-8 rounded-full bg-rose-500/10 flex items-center justify-center text-rose-600 dark:text-rose-400">
               <CreditCard size={16} />
             </div>
             <div className="flex flex-col">
-              <span className="text-[9px] text-gray-400 font-semibold uppercase">Weekly Expenses</span>
+              <span className="text-[9px] text-gray-600 dark:text-gray-400 font-semibold uppercase">Weekly Expenses</span>
               <span className="text-xs font-bold text-gray-900 dark:text-white">$1,250.00</span>
             </div>
           </div>
@@ -105,9 +105,9 @@ export default function FinanceDashboard() {
       <div className="p-4 grid grid-cols-1 md:grid-cols-3 gap-4">
         {/* Trend Area Chart (Recharts) */}
         <div className={`p-4 rounded-xl border md:col-span-2 flex flex-col gap-2 ${
-          isDarkMode ? 'bg-zinc-900/30 border-white/5' : 'bg-white/60 border-black/5 shadow-sm'
+          isDarkMode ? 'bg-zinc-900/30 border-white/5' : 'bg-white border-slate-200 shadow-sm'
         }`}>
-          <span className="text-[10px] font-bold text-gray-500 uppercase">Balance & Spending Trends</span>
+          <span className="text-[10px] font-bold text-gray-700 dark:text-gray-300 uppercase">Balance & Spending Trends</span>
           <div className="h-44 w-full text-[9px] font-semibold font-mono">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={trendData}>
@@ -140,9 +140,9 @@ export default function FinanceDashboard() {
 
         {/* Expenses Pie Chart */}
         <div className={`p-4 rounded-xl border flex flex-col gap-2 ${
-          isDarkMode ? 'bg-zinc-900/30 border-white/5' : 'bg-white/60 border-black/5 shadow-sm'
+          isDarkMode ? 'bg-zinc-900/30 border-white/5' : 'bg-white border-slate-200 shadow-sm'
         }`}>
-          <span className="text-[10px] font-bold text-gray-500 uppercase">Expense Categories</span>
+          <span className="text-[10px] font-bold text-gray-700 dark:text-gray-300 uppercase">Expense Categories</span>
           <div className="h-32 w-full flex items-center justify-center">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
@@ -164,7 +164,7 @@ export default function FinanceDashboard() {
             </ResponsiveContainer>
           </div>
           {/* Pie Legends */}
-          <div className="grid grid-cols-2 gap-1.5 text-[9px] text-gray-500">
+          <div className="grid grid-cols-2 gap-1.5 text-[9px] text-gray-600 dark:text-gray-400">
             {categoryData.map((item, idx) => (
               <span key={idx} className="flex items-center gap-1.5 font-medium truncate">
                 <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: item.color }}></span>
@@ -176,24 +176,24 @@ export default function FinanceDashboard() {
 
         {/* Transactions ledger */}
         <div className={`p-4 rounded-xl border md:col-span-2 flex flex-col gap-3 ${
-          isDarkMode ? 'bg-zinc-900/30 border-white/5' : 'bg-white/60 border-black/5 shadow-sm'
+          isDarkMode ? 'bg-zinc-900/30 border-white/5' : 'bg-white border-slate-200 shadow-sm'
         }`}>
-          <span className="text-[10px] font-bold text-gray-500 uppercase">Recent Transactions</span>
+          <span className="text-[10px] font-bold text-gray-700 dark:text-gray-300 uppercase">Recent Transactions</span>
           
           <div className="flex flex-col gap-2 max-h-48 overflow-y-auto no-scrollbar">
             {transactions.map((tx) => (
               <div 
                 key={tx.id} 
                 className={`p-2.5 rounded-lg border flex items-center justify-between transition-colors ${
-                  isDarkMode ? 'bg-black/10 border-white/5 hover:bg-black/20' : 'bg-gray-50/50 border-black/5 hover:bg-gray-100/50 shadow-inner'
+                  isDarkMode ? 'bg-black/10 border-white/5 hover:bg-black/20' : 'bg-slate-50 border-slate-200 hover:bg-slate-100 shadow-sm'
                 }`}
               >
                 <div className="flex flex-col">
-                  <span className="text-xs font-semibold text-gray-800 dark:text-gray-200">{tx.name}</span>
-                  <span className="text-[9px] text-gray-400 mt-0.5">{tx.category} • {tx.date}</span>
+                  <span className="text-xs font-semibold text-gray-900 dark:text-gray-100">{tx.name}</span>
+                  <span className="text-[9px] text-gray-600 dark:text-gray-400 mt-0.5">{tx.category} • {tx.date}</span>
                 </div>
                 <div className={`text-[11px] font-bold flex items-center gap-0.5 ${
-                  tx.amount >= 0 ? 'text-emerald-500' : 'text-rose-500'
+                  tx.amount >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'
                 }`}>
                   {tx.amount >= 0 ? (
                     <>
@@ -212,9 +212,9 @@ export default function FinanceDashboard() {
 
         {/* Action Form: Mock Input Transaction */}
         <div className={`p-4 rounded-xl border flex flex-col gap-3 ${
-          isDarkMode ? 'bg-zinc-900/30 border-white/5' : 'bg-white/60 border-black/5 shadow-sm'
+          isDarkMode ? 'bg-zinc-900/30 border-white/5' : 'bg-white border-slate-200 shadow-sm'
         }`}>
-          <span className="text-[10px] font-bold text-gray-500 uppercase">Add Transaction</span>
+          <span className="text-[10px] font-bold text-gray-700 dark:text-gray-300 uppercase">Add Transaction</span>
           
           <form onSubmit={handleAddTransaction} className="flex flex-col gap-2.5">
             <input 

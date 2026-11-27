@@ -35,7 +35,7 @@ export default function Settings() {
         isDarkMode ? 'border-white/5 bg-black/10' : 'border-black/5 bg-gray-100/50'
       }`}>
         <span className={`text-[10px] font-bold uppercase tracking-wider px-1 sm:px-2.5 mb-2 block truncate ${
-          isDarkMode ? 'text-gray-500' : 'text-gray-400'
+          isDarkMode ? 'text-gray-400' : 'text-gray-500'
         }`}>
           <span className="hidden sm:inline">System Settings</span>
         </span>
@@ -66,8 +66,8 @@ export default function Settings() {
       }`}>
         {activeTab === 'appearance' && (
           <div className="flex flex-col gap-4 animate-fade-in text-left">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-gray-500 my-0 mb-1">Appearance</h2>
-            <p className="text-xs text-gray-400">Select your preferred system theme layout:</p>
+            <h2 className="text-sm font-bold uppercase tracking-wider text-gray-800 dark:text-gray-200 my-0 mb-1">Appearance</h2>
+            <p className="text-xs text-gray-600 dark:text-gray-400">Select your preferred system theme layout:</p>
 
             <div className="flex gap-4 mt-2.5">
               {/* Light Mode Picker */}
@@ -75,16 +75,16 @@ export default function Settings() {
                 onClick={() => setTheme('light')}
                 className={`p-3 rounded-xl border flex flex-col items-center gap-2 transition-all ${
                   theme === 'light'
-                    ? 'border-blue-500 bg-blue-500/5 shadow'
+                    ? 'border-blue-500 bg-blue-500/10 shadow-sm'
                     : isDarkMode
                     ? 'border-white/5 hover:bg-white/5'
-                    : 'border-black/5 hover:bg-black/5'
+                    : 'border-slate-300 bg-white hover:bg-slate-50 shadow-sm'
                 }`}
               >
                 <div className="w-24 h-16 rounded bg-gray-100 border border-slate-300 flex items-center justify-center text-slate-800 shadow-sm">
                   <span className="text-[10px] font-bold">Light mode</span>
                 </div>
-                {theme === 'light' && <span className="text-[10px] font-bold text-blue-500 flex items-center gap-1"><CheckCircle size={10} /> Selected</span>}
+                {theme === 'light' && <span className="text-[10px] font-bold text-blue-600 dark:text-blue-400 flex items-center gap-1"><CheckCircle size={10} /> Selected</span>}
               </button>
 
               {/* Dark Mode Picker */}
@@ -92,16 +92,16 @@ export default function Settings() {
                 onClick={() => setTheme('dark')}
                 className={`p-3 rounded-xl border flex flex-col items-center gap-2 transition-all ${
                   theme === 'dark'
-                    ? 'border-blue-500 bg-blue-500/5 shadow'
+                    ? 'border-blue-500 bg-blue-500/10 shadow-sm'
                     : isDarkMode
                     ? 'border-white/5 hover:bg-white/5'
-                    : 'border-black/5 hover:bg-black/5'
+                    : 'border-slate-300 bg-white hover:bg-slate-50 shadow-sm'
                 }`}
               >
                 <div className="w-24 h-16 rounded bg-zinc-900 border border-zinc-700 flex items-center justify-center text-zinc-300 shadow-sm">
                   <span className="text-[10px] font-bold">Dark mode</span>
                 </div>
-                {theme === 'dark' && <span className="text-[10px] font-bold text-blue-500 flex items-center gap-1"><CheckCircle size={10} /> Selected</span>}
+                {theme === 'dark' && <span className="text-[10px] font-bold text-blue-600 dark:text-blue-400 flex items-center gap-1"><CheckCircle size={10} /> Selected</span>}
               </button>
             </div>
           </div>
@@ -109,8 +109,8 @@ export default function Settings() {
 
         {activeTab === 'wallpapers' && (
           <div className="flex flex-col gap-4 animate-fade-in text-left">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-gray-500 my-0 mb-1">Desktop Wallpaper</h2>
-            <p className="text-xs text-gray-400">Choose from abstract gradient themes or official styles:</p>
+            <h2 className="text-sm font-bold uppercase tracking-wider text-gray-800 dark:text-gray-200 my-0 mb-1">Desktop Wallpaper</h2>
+            <p className="text-xs text-gray-600 dark:text-gray-400">Choose from abstract gradient themes or official styles:</p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mt-2">
               {wallpaperOptions.map((opt) => (
@@ -119,10 +119,10 @@ export default function Settings() {
                   onClick={() => setWallpaper(opt.id)}
                   className={`p-2 rounded-xl border text-left flex gap-3 items-center transition-all ${
                     wallpaper === opt.id || (opt.id === 'dark' && wallpaper === 'monterey')
-                      ? 'border-blue-500 bg-blue-500/5 shadow-sm'
+                      ? 'border-blue-500 bg-blue-500/10 shadow-sm'
                       : isDarkMode
                       ? 'border-white/5 hover:bg-white/5'
-                      : 'border-black/5 hover:bg-black/5'
+                      : 'border-slate-200 bg-white hover:bg-slate-50 shadow-sm'
                   }`}
                 >
                   <div className={`w-14 h-10 rounded-lg overflow-hidden relative shadow-sm border shrink-0 ${
@@ -139,9 +139,9 @@ export default function Settings() {
                     )}
                   </div>
                   <div className="flex flex-col truncate">
-                    <span className="text-[11px] font-semibold text-gray-800 dark:text-gray-200 truncate">{opt.name}</span>
+                    <span className="text-[11px] font-semibold text-gray-900 dark:text-gray-100 truncate">{opt.name}</span>
                     {(wallpaper === opt.id || (opt.id === 'dark' && wallpaper === 'monterey')) && (
-                      <span className="text-[9px] text-blue-500 font-bold uppercase tracking-wider mt-0.5">Active</span>
+                      <span className="text-[9px] text-blue-600 dark:text-blue-400 font-bold uppercase tracking-wider mt-0.5">Active</span>
                     )}
                   </div>
                 </button>
@@ -152,15 +152,15 @@ export default function Settings() {
 
         {activeTab === 'accessibility' && (
           <div className="flex flex-col gap-4 animate-fade-in text-left">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-gray-500 my-0 mb-1">Accessibility</h2>
-            <p className="text-xs text-gray-400">Configure visual helpers and animations parameters:</p>
+            <h2 className="text-sm font-bold uppercase tracking-wider text-gray-800 dark:text-gray-200 my-0 mb-1">Accessibility</h2>
+            <p className="text-xs text-gray-600 dark:text-gray-400">Configure visual helpers and animations parameters:</p>
 
             <div className={`p-4 rounded-xl border flex items-center justify-between mt-2 ${
-              isDarkMode ? 'bg-zinc-900/40 border-white/5' : 'bg-white/60 border-black/5 shadow-sm'
+              isDarkMode ? 'bg-zinc-900/40 border-white/5' : 'bg-white border-slate-200 shadow-sm'
             }`}>
               <div className="flex flex-col gap-0.5">
                 <span className="text-xs font-bold text-gray-900 dark:text-white">Reduce Motion</span>
-                <span className="text-[10px] text-gray-400">Disables wallpaper parallax, fades window entries, and limits scale speeds.</span>
+                <span className="text-[10px] text-gray-600 dark:text-gray-400">Disables wallpaper parallax, fades window entries, and limits scale speeds.</span>
               </div>
               <input 
                 type="checkbox"

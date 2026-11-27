@@ -32,11 +32,11 @@ export default function Resume() {
     <div className="flex-1 flex flex-col min-h-0 select-none">
       {/* Top Controls Toolbar (macOS Preview style) */}
       <div className={`h-11 px-4 flex items-center justify-between border-b shrink-0 ${
-        isDarkMode ? 'border-white/5 bg-black/15' : 'border-black/5 bg-gray-50/50'
+        isDarkMode ? 'border-white/5 bg-black/15' : 'border-black/5 bg-gray-50/70'
       }`}>
         <div className="flex gap-2 items-center">
           <FileText size={15} className="text-red-500" />
-          <span className="text-xs font-semibold text-gray-700 dark:text-gray-300">
+          <span className="text-xs font-semibold text-gray-900 dark:text-gray-100">
             Piyush_Zanzad_Resume.pdf
           </span>
         </div>
@@ -44,7 +44,7 @@ export default function Resume() {
         <div className="flex gap-2 items-center">
           <button 
             onClick={handleOpenNewTab}
-            className="px-2.5 py-1 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 text-gray-600 dark:text-gray-300 flex items-center gap-1.5 text-xs font-medium transition-colors"
+            className="px-2.5 py-1 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 text-gray-700 dark:text-gray-300 flex items-center gap-1.5 text-xs font-medium transition-colors cursor-pointer"
             title="Open in new browser tab"
           >
             <ExternalLink size={13} />
@@ -58,7 +58,7 @@ export default function Resume() {
           </button>
           <button 
             onClick={handlePrint}
-            className="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 text-gray-600 dark:text-gray-300 transition-colors"
+            className="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 text-gray-700 dark:text-gray-300 transition-colors cursor-pointer"
             title="Print Document"
           >
             <Printer size={15} />

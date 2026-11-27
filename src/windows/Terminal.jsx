@@ -115,7 +115,7 @@ Tools & Version Control:
   1. Interactive 3D Rubik's Cube Solver (React, Three.js, R3F, GSAP)
   2. Hair & Scalp Analyzer (React, TypeScript, Python, PyTorch)
   3. Macros & Workout Tracker (React, Vite, GSAP, Tailwind CSS)
-  4. Multiplayer Tic Tac Toe (Node.js, Express, Socket.io)
+  4. Tic Tac Toe Arena (React, Minimax AI)
 
 Type "about" or click Finder Folders for full walkthrough.`;
         break;

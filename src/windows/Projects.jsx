@@ -73,7 +73,7 @@ export default function Projects() {
         isDarkMode ? 'border-white/5 bg-black/10' : 'border-black/5 bg-gray-100/50'
       }`}>
         <span className={`text-[10px] font-bold uppercase tracking-wider px-2.5 mb-2 block ${
-          isDarkMode ? 'text-gray-500' : 'text-gray-400'
+          isDarkMode ? 'text-gray-400' : 'text-gray-500'
         }`}>
           Favorites
         </span>
@@ -91,7 +91,7 @@ export default function Projects() {
             <Monitor size={15} />
             Applications
           </button>
-          <button className="w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-semibold text-gray-500 dark:text-gray-400 flex items-center gap-2.5 hover:bg-black/5 dark:hover:bg-white/5 cursor-not-allowed">
+          <button className="w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-semibold text-gray-600 dark:text-gray-400 flex items-center gap-2.5 hover:bg-black/5 dark:hover:bg-white/5 cursor-not-allowed">
             <Star size={15} />
             Recents
           </button>
@@ -99,18 +99,18 @@ export default function Projects() {
 
         {/* Tags */}
         <span className={`text-[10px] font-bold uppercase tracking-wider px-2.5 mt-6 mb-2 block ${
-          isDarkMode ? 'text-gray-500' : 'text-gray-400'
+          isDarkMode ? 'text-gray-400' : 'text-gray-500'
         }`}>
           Tags
         </span>
         <div className="flex flex-col space-y-1.5 px-2.5">
-          <span className="flex items-center gap-2 text-xs font-medium text-gray-500 dark:text-gray-400">
+          <span className="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300">
             <span className="w-2.5 h-2.5 rounded-full bg-red-500"></span> Red
           </span>
-          <span className="flex items-center gap-2 text-xs font-medium text-gray-500 dark:text-gray-400">
+          <span className="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300">
             <span className="w-2.5 h-2.5 rounded-full bg-orange-500"></span> Orange
           </span>
-          <span className="flex items-center gap-2 text-xs font-medium text-gray-500 dark:text-gray-400">
+          <span className="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300">
             <span className="w-2.5 h-2.5 rounded-full bg-[#27c93f]"></span> Green
           </span>
         </div>
@@ -140,10 +140,10 @@ export default function Projects() {
             <button className="p-1 rounded hover:bg-black/5 dark:hover:bg-white/5 text-gray-400 cursor-not-allowed">
               <ArrowRight size={14} />
             </button>
-            <span className="text-[11px] font-medium text-gray-500 dark:text-gray-400 px-2 flex items-center gap-1.5">
+            <span className="text-[11px] font-medium text-gray-700 dark:text-gray-300 px-2 flex items-center gap-1.5">
               <span>src</span> / <span>applications</span> 
               {currentFolder && (
-                <> / <span className="font-bold text-gray-700 dark:text-gray-200">{currentFolder.id}</span></>
+                <> / <span className="font-bold text-gray-900 dark:text-white">{currentFolder.id}</span></>
               )}
             </span>
           </div>
@@ -173,10 +173,10 @@ export default function Projects() {
                   </div>
                 </div>
 
-                <span className="text-xs font-semibold text-gray-800 dark:text-gray-200 group-hover:text-blue-500 transition-colors truncate w-full max-w-[130px]">
+                <span className="text-xs font-semibold text-gray-900 dark:text-gray-100 group-hover:text-blue-500 transition-colors truncate w-full max-w-[130px]">
                   {proj.name}
                 </span>
-                <span className="text-[9px] text-gray-400 dark:text-gray-500 mt-0.5 font-medium truncate w-full max-w-[120px]">
+                <span className="text-[9px] text-gray-600 dark:text-gray-400 mt-0.5 font-medium truncate w-full max-w-[120px]">
                   {proj.tech}
                 </span>
               </div>
@@ -194,10 +194,10 @@ export default function Projects() {
                 <FileText size={24} className="text-blue-500 shrink-0" />
                 <span className="absolute bottom-1 right-1.5 text-[7px] font-bold font-mono text-gray-400 select-none uppercase">MD</span>
               </div>
-              <span className="text-xs font-semibold text-gray-800 dark:text-gray-200 group-hover:text-blue-500 transition-colors">
+              <span className="text-xs font-semibold text-gray-900 dark:text-gray-100 group-hover:text-blue-500 transition-colors">
                 README.md
               </span>
-              <span className="text-[9px] text-gray-400 dark:text-gray-500 mt-0.5 font-medium">
+              <span className="text-[9px] text-gray-600 dark:text-gray-400 mt-0.5 font-medium">
                 Markdown Doc
               </span>
             </div>
@@ -212,10 +212,10 @@ export default function Projects() {
               <div className="w-14 h-14 mb-2 bg-gradient-to-b from-zinc-200 to-zinc-300 dark:from-zinc-700 dark:to-zinc-850 border border-zinc-400 dark:border-zinc-650 rounded-lg flex items-center justify-center shadow">
                 <LinkIcon size={22} className="text-slate-600 dark:text-slate-300" />
               </div>
-              <span className="text-xs font-semibold text-gray-800 dark:text-gray-200 group-hover:text-blue-500 transition-colors">
+              <span className="text-xs font-semibold text-gray-900 dark:text-gray-100 group-hover:text-blue-500 transition-colors">
                 GitHub Link
               </span>
-              <span className="text-[9px] text-gray-400 dark:text-gray-500 mt-0.5 font-medium">
+              <span className="text-[9px] text-gray-600 dark:text-gray-400 mt-0.5 font-medium">
                 Internet Location
               </span>
             </a>
@@ -238,10 +238,10 @@ export default function Projects() {
               <div className="w-14 h-14 mb-2 bg-gradient-to-tr from-blue-500 to-indigo-600 border border-blue-400/40 rounded-xl flex items-center justify-center shadow-lg transition-transform group-hover:scale-102">
                 <Play size={20} className="text-white fill-current translate-x-0.5" />
               </div>
-              <span className="text-xs font-semibold text-gray-800 dark:text-gray-200 group-hover:text-blue-500 transition-colors">
+              <span className="text-xs font-semibold text-gray-900 dark:text-gray-100 group-hover:text-blue-500 transition-colors">
                 Run App.app
               </span>
-              <span className="text-[9px] text-gray-400 dark:text-gray-500 mt-0.5 font-medium">
+              <span className="text-[9px] text-gray-600 dark:text-gray-400 mt-0.5 font-medium">
                 Application
               </span>
             </div>

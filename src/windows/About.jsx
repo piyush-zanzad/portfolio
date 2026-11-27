@@ -49,7 +49,7 @@ export default function About() {
         isDarkMode ? 'border-white/5 bg-black/10' : 'border-black/5 bg-gray-100/50'
       }`}>
         <span className={`text-[10px] font-bold uppercase tracking-wider px-1 sm:px-2.5 mb-2 block truncate ${
-          isDarkMode ? 'text-gray-500' : 'text-gray-400'
+          isDarkMode ? 'text-gray-400' : 'text-gray-500'
         }`}>
           <span className="hidden sm:inline">Categories</span>
         </span>
@@ -59,7 +59,7 @@ export default function About() {
               key={item.id}
               onClick={() => setActiveTab(item.id)}
               title={item.name}
-              className={`w-full text-left px-2 sm:px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center justify-center sm:justify-start gap-2.5 transition-colors ${
+              className={`w-full text-left px-2 sm:px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center justify-center sm:justify-start gap-2.5 transition-colors ${
                 activeTab === item.id
                   ? 'bg-blue-600 text-white'
                   : isDarkMode
@@ -90,49 +90,49 @@ export default function About() {
                 <h1 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-white my-0">
                   Piyush Zanzad
                 </h1>
-                <p className="text-xs font-semibold text-blue-500 uppercase tracking-wider mt-0.5">
+                <p className="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider mt-0.5">
                   B.Tech Computer Science (IoT) Engineering Student
                 </p>
-                <div className="flex flex-wrap gap-x-4 gap-y-1.5 mt-2.5 text-xs text-gray-500 dark:text-gray-400">
+                <div className="flex flex-wrap gap-x-4 gap-y-1.5 mt-2.5 text-xs text-gray-700 dark:text-gray-300 font-medium">
                   <span className="flex items-center gap-1">
-                    <MapPin size={13} /> Nagpur, Maharashtra, India
+                    <MapPin size={13} className="text-blue-500" /> Nagpur, Maharashtra, India
                   </span>
                   <span className="flex items-center gap-1">
-                    <GraduationCap size={13} /> G.H. Raisoni College of Engineering
+                    <GraduationCap size={13} className="text-blue-500" /> G.H. Raisoni College of Engineering
                   </span>
                 </div>
               </div>
             </div>
 
             {/* Divider */}
-            <div className="h-px bg-white/10 dark:bg-black/10"></div>
+            <div className="h-px bg-black/5 dark:bg-white/10"></div>
 
             {/* Quick Metrics */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
               <div className={`p-4 rounded-xl border flex flex-col items-center justify-center text-center ${
-                isDarkMode ? 'bg-zinc-900/40 border-white/5' : 'bg-white/60 border-black/5 shadow-sm'
+                isDarkMode ? 'bg-zinc-900/40 border-white/5' : 'bg-white border-slate-200 shadow-sm'
               }`}>
-                <span className="text-[10px] font-bold text-gray-500 uppercase">Current CGPA</span>
-                <span className="text-2xl font-bold text-indigo-500 mt-1">8.81</span>
+                <span className="text-[10px] font-bold text-gray-600 dark:text-gray-400 uppercase">Current CGPA</span>
+                <span className="text-2xl font-bold text-indigo-600 dark:text-indigo-400 mt-1">8.81</span>
               </div>
               <div className={`p-4 rounded-xl border flex flex-col items-center justify-center text-center ${
-                isDarkMode ? 'bg-zinc-900/40 border-white/5' : 'bg-white/60 border-black/5 shadow-sm'
+                isDarkMode ? 'bg-zinc-900/40 border-white/5' : 'bg-white border-slate-200 shadow-sm'
               }`}>
-                <span className="text-[10px] font-bold text-gray-500 uppercase">Graduation</span>
-                <span className="text-2xl font-bold text-blue-500 mt-1">2027</span>
+                <span className="text-[10px] font-bold text-gray-600 dark:text-gray-400 uppercase">Graduation</span>
+                <span className="text-2xl font-bold text-blue-600 dark:text-blue-400 mt-1">2027</span>
               </div>
               <div className={`p-4 rounded-xl border flex flex-col items-center justify-center text-center ${
-                isDarkMode ? 'bg-zinc-900/40 border-white/5' : 'bg-white/60 border-black/5 shadow-sm'
+                isDarkMode ? 'bg-zinc-900/40 border-white/5' : 'bg-white border-slate-200 shadow-sm'
               }`}>
-                <span className="text-[10px] font-bold text-gray-500 uppercase">Primary Role</span>
-                <span className="text-lg sm:text-xl font-bold text-emerald-500 mt-1 leading-snug">Full Stack Developer</span>
+                <span className="text-[10px] font-bold text-gray-600 dark:text-gray-400 uppercase">Primary Role</span>
+                <span className="text-lg sm:text-xl font-bold text-emerald-600 dark:text-emerald-400 mt-1 leading-snug">Full Stack Developer</span>
               </div>
             </div>
 
             {/* Bio Section */}
             <div className="flex flex-col gap-2.5">
-              <span className="text-xs font-bold uppercase tracking-wider text-gray-500">Bio</span>
-              <div className="space-y-2.5 text-xs leading-relaxed text-gray-600 dark:text-gray-300">
+              <span className="text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300">Bio</span>
+              <div className="space-y-2.5 text-xs leading-relaxed text-gray-700 dark:text-gray-300">
                 <p>
                   I'm a Computer Science and Engineering undergraduate specializing in IoT. I'm passionate about building interactive web applications, solving real-world problems through technology, and exploring the possibilities of modern software development.
                 </p>
@@ -150,7 +150,7 @@ export default function About() {
 
             {/* Technical Skills Pill Badges */}
             <div className="flex flex-col gap-2.5 pt-2 border-t border-black/5 dark:border-white/5">
-              <span className="text-xs font-bold uppercase tracking-wider text-gray-500">
+              <span className="text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300">
                 Technical Skills
               </span>
               <div className="flex flex-wrap gap-2">
@@ -187,7 +187,7 @@ export default function About() {
                     className={`px-3 py-1 rounded-full text-xs font-medium border transition-all cursor-default select-none hover:scale-105 ${
                       isDarkMode
                         ? 'bg-zinc-800/90 text-gray-200 border-white/10 hover:border-white/30 hover:bg-zinc-700/90 shadow-sm'
-                        : 'bg-slate-100 text-slate-800 border-slate-300/80 hover:border-slate-400 hover:bg-slate-200 shadow-sm'
+                        : 'bg-white text-slate-800 border-slate-300 hover:border-slate-400 hover:bg-slate-100 shadow-sm'
                     }`}
                   >
                     {skill}
@@ -200,7 +200,7 @@ export default function About() {
 
         {activeTab === 'education' && (
           <div className="flex flex-col gap-4 animate-fade-in">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-gray-500 my-0 mb-2">Education Timeline</h2>
+            <h2 className="text-sm font-bold uppercase tracking-wider text-gray-800 dark:text-gray-200 my-0 mb-2">Education Timeline</h2>
             
             <div className="relative border-l border-blue-500/30 ml-2 pl-6 flex flex-col gap-6.5">
               {/* Timeline item 1 */}
@@ -211,10 +211,10 @@ export default function About() {
                 <div className="flex justify-between items-start gap-4">
                   <div>
                     <h3 className="text-xs font-bold text-gray-900 dark:text-white">G. H. Raisoni College of Engineering, Nagpur</h3>
-                    <p className="text-[11px] text-blue-500 font-semibold mt-0.5">B.Tech. in Computer Science (IoT) Engineering</p>
-                    <p className="text-[11px] text-gray-500 mt-1">CGPA: 8.81 / 10</p>
+                    <p className="text-[11px] text-blue-600 dark:text-blue-400 font-semibold mt-0.5">B.Tech. in Computer Science (IoT) Engineering</p>
+                    <p className="text-[11px] text-gray-600 dark:text-gray-300 mt-1">CGPA: 8.81 / 10</p>
                   </div>
-                  <span className="text-[10px] font-semibold text-gray-400 shrink-0 uppercase tracking-wider bg-black/5 dark:bg-white/5 px-2 py-0.5 rounded-md">Expected 2027</span>
+                  <span className="text-[10px] font-semibold text-gray-700 dark:text-gray-300 shrink-0 uppercase tracking-wider bg-black/5 dark:bg-white/10 px-2 py-0.5 rounded-md">Expected 2027</span>
                 </div>
               </div>
 
@@ -226,9 +226,9 @@ export default function About() {
                 <div className="flex justify-between items-start gap-4">
                   <div>
                     <h3 className="text-xs font-bold text-gray-900 dark:text-white">Shri Mathuradas Mohota College of Science, Nagpur</h3>
-                    <p className="text-[11px] text-gray-500 mt-0.5">Higher Secondary Certificate (HSC) – State Board (66.83%)</p>
+                    <p className="text-[11px] text-gray-600 dark:text-gray-300 mt-0.5">Higher Secondary Certificate (HSC) – State Board (66.83%)</p>
                   </div>
-                  <span className="text-[10px] font-semibold text-gray-400 shrink-0 uppercase tracking-wider bg-black/5 dark:bg-white/5 px-2 py-0.5 rounded-md">2023</span>
+                  <span className="text-[10px] font-semibold text-gray-700 dark:text-gray-300 shrink-0 uppercase tracking-wider bg-black/5 dark:bg-white/10 px-2 py-0.5 rounded-md">2023</span>
                 </div>
               </div>
 
@@ -240,9 +240,9 @@ export default function About() {
                 <div className="flex justify-between items-start gap-4">
                   <div>
                     <h3 className="text-xs font-bold text-gray-900 dark:text-white">Sanjuba High School, Nagpur</h3>
-                    <p className="text-[11px] text-gray-500 mt-0.5">Secondary School Certificate (SSC) – State Board (83.2%)</p>
+                    <p className="text-[11px] text-gray-600 dark:text-gray-300 mt-0.5">Secondary School Certificate (SSC) – State Board (83.2%)</p>
                   </div>
-                  <span className="text-[10px] font-semibold text-gray-400 shrink-0 uppercase tracking-wider bg-black/5 dark:bg-white/5 px-2 py-0.5 rounded-md">2021</span>
+                  <span className="text-[10px] font-semibold text-gray-700 dark:text-gray-300 shrink-0 uppercase tracking-wider bg-black/5 dark:bg-white/10 px-2 py-0.5 rounded-md">2021</span>
                 </div>
               </div>
             </div>
@@ -251,8 +251,8 @@ export default function About() {
 
         {activeTab === 'interests' && (
           <div className="flex flex-col gap-4 animate-fade-in">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-gray-500 my-0 mb-1">Interests & Domains</h2>
-            <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed mb-2">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-gray-800 dark:text-gray-200 my-0 mb-1">Interests & Domains</h2>
+            <p className="text-xs text-gray-600 dark:text-gray-300 leading-relaxed mb-2">
               Areas of computer science I actively pursue, research, and build projects in:
             </p>
             
@@ -266,11 +266,11 @@ export default function About() {
                 <div 
                   key={idx} 
                   className={`p-3.5 rounded-xl border flex flex-col gap-1 transition-all hover:-translate-y-0.5 ${
-                    isDarkMode ? 'bg-zinc-900/30 border-white/5' : 'bg-white/60 border-black/5 shadow-sm'
+                    isDarkMode ? 'bg-zinc-900/30 border-white/5' : 'bg-white border-slate-200 shadow-sm'
                   }`}
                 >
                   <span className="text-xs font-bold text-gray-900 dark:text-white">{interest.title}</span>
-                  <span className="text-[11px] text-gray-500 leading-normal">{interest.desc}</span>
+                  <span className="text-[11px] text-gray-600 dark:text-gray-300 leading-normal">{interest.desc}</span>
                 </div>
               ))}
             </div>
@@ -278,8 +278,8 @@ export default function About() {
             {/* Beyond the Code Section */}
             <div className="flex flex-col gap-3 pt-3 border-t border-black/5 dark:border-white/5">
               <div>
-                <h2 className="text-sm font-bold uppercase tracking-wider text-gray-500 my-0 mb-1">Beyond the Code</h2>
-                <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
+                <h2 className="text-sm font-bold uppercase tracking-wider text-gray-800 dark:text-gray-200 my-0 mb-1">Beyond the Code</h2>
+                <p className="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
                   Personal hobbies and creative outlets I enjoy when away from the screen:
                 </p>
               </div>
@@ -300,14 +300,14 @@ export default function About() {
                   <div 
                     key={idx} 
                     className={`p-3.5 rounded-xl border flex flex-col gap-1 transition-all hover:-translate-y-0.5 ${
-                      isDarkMode ? 'bg-zinc-900/30 border-white/5' : 'bg-white/60 border-black/5 shadow-sm'
+                      isDarkMode ? 'bg-zinc-900/30 border-white/5' : 'bg-white border-slate-200 shadow-sm'
                     }`}
                   >
                     <div className="flex items-center gap-2">
                       {hobby.icon}
                       <span className="text-xs font-bold text-gray-900 dark:text-white">{hobby.title}</span>
                     </div>
-                    <span className="text-[11px] text-gray-500 leading-normal">{hobby.desc}</span>
+                    <span className="text-[11px] text-gray-600 dark:text-gray-300 leading-normal">{hobby.desc}</span>
                   </div>
                 ))}
               </div>
@@ -317,8 +317,8 @@ export default function About() {
 
         {activeTab === 'socials' && (
           <div className="flex flex-col gap-4 animate-fade-in">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-gray-500 my-0 mb-1">Connect with Me</h2>
-            <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed mb-3">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-gray-800 dark:text-gray-200 my-0 mb-1">Connect with Me</h2>
+            <p className="text-xs text-gray-600 dark:text-gray-300 leading-relaxed mb-3">
               I am open to internships, freelance, or junior engineering roles. Connect with me across these channels:
             </p>
 
@@ -328,17 +328,17 @@ export default function About() {
                 target="_blank" 
                 rel="noreferrer"
                 className={`p-3 rounded-xl border flex items-center justify-between transition-colors ${
-                  isDarkMode ? 'bg-zinc-900/30 border-white/5 hover:bg-zinc-800/40' : 'bg-white/60 border-black/5 hover:bg-gray-50 shadow-sm'
+                  isDarkMode ? 'bg-zinc-900/30 border-white/5 hover:bg-zinc-800/40' : 'bg-white border-slate-200 hover:bg-slate-50 shadow-sm'
                 }`}
               >
                 <div className="flex items-center gap-3">
                   <Github size={18} className="text-[#333] dark:text-white" />
                   <div className="flex flex-col">
                     <span className="text-xs font-bold text-gray-900 dark:text-white">GitHub</span>
-                    <span className="text-[10px] text-gray-500">github.com/piyush-zanzad</span>
+                    <span className="text-[10px] text-gray-600 dark:text-gray-400">github.com/piyush-zanzad</span>
                   </div>
                 </div>
-                <span className="text-[10px] text-blue-500 font-semibold hover:underline">Follow</span>
+                <span className="text-[10px] text-blue-600 dark:text-blue-400 font-semibold hover:underline">Follow</span>
               </a>
 
               <a 
@@ -346,34 +346,34 @@ export default function About() {
                 target="_blank" 
                 rel="noreferrer"
                 className={`p-3 rounded-xl border flex items-center justify-between transition-colors ${
-                  isDarkMode ? 'bg-zinc-900/30 border-white/5 hover:bg-zinc-800/40' : 'bg-white/60 border-black/5 hover:bg-gray-50 shadow-sm'
+                  isDarkMode ? 'bg-zinc-900/30 border-white/5 hover:bg-zinc-800/40' : 'bg-white border-slate-200 hover:bg-slate-50 shadow-sm'
                 }`}
               >
                 <div className="flex items-center gap-3">
                   <Linkedin size={18} className="text-[#0a66c2]" />
                   <div className="flex flex-col">
                     <span className="text-xs font-bold text-gray-900 dark:text-white">LinkedIn</span>
-                    <span className="text-[10px] text-gray-500">linkedin.com/in/piyush-zanzad</span>
+                    <span className="text-[10px] text-gray-600 dark:text-gray-400">linkedin.com/in/piyush-zanzad</span>
                   </div>
                 </div>
-                <span className="text-[10px] text-blue-500 font-semibold hover:underline">Connect</span>
+                <span className="text-[10px] text-blue-600 dark:text-blue-400 font-semibold hover:underline">Connect</span>
               </a>
 
               <div 
                 className={`p-3 rounded-xl border flex items-center justify-between ${
-                  isDarkMode ? 'bg-zinc-900/30 border-white/5' : 'bg-white/60 border-black/5 shadow-sm'
+                  isDarkMode ? 'bg-zinc-900/30 border-white/5' : 'bg-white border-slate-200 shadow-sm'
                 }`}
               >
                 <div className="flex items-center gap-3">
                   <Mail size={18} className="text-rose-500" />
                   <div className="flex flex-col">
                     <span className="text-xs font-bold text-gray-900 dark:text-white">Email</span>
-                    <span className="text-[10px] text-gray-500">piyushzanzad1@gmail.com</span>
+                    <span className="text-[10px] text-gray-600 dark:text-gray-400">piyushzanzad1@gmail.com</span>
                   </div>
                 </div>
                 <a 
                   href="mailto:piyushzanzad1@gmail.com"
-                  className="text-[10px] text-blue-500 font-semibold hover:underline"
+                  className="text-[10px] text-blue-600 dark:text-blue-400 font-semibold hover:underline"
                 >
                   Write Mail
                 </a>

@@ -101,7 +101,9 @@ export default function Safari() {
   const isStartPage = !currentUrl;
 
   return (
-    <div className="flex-1 flex flex-col min-h-0 select-none bg-slate-900 text-slate-100 h-full relative">
+    <div className={`flex-1 flex flex-col min-h-0 select-none h-full relative ${
+      isDarkMode ? 'bg-slate-900 text-slate-100' : 'bg-slate-50 text-slate-900'
+    }`}>
       {/* Safari Top Chrome Toolbar */}
       <div className={`h-11 px-3 flex items-center justify-between gap-3 border-b shrink-0 ${
         isDarkMode ? 'border-white/10 bg-zinc-900/90' : 'border-black/10 bg-slate-100 text-slate-800'
@@ -223,19 +225,21 @@ export default function Safari() {
       <div className="flex-1 w-full h-full min-h-0 overflow-auto relative">
         {isStartPage ? (
           /* Safari Start Page */
-          <div className="min-h-full p-8 flex flex-col items-center justify-start bg-gradient-to-b from-slate-900 via-indigo-950/40 to-slate-950">
+          <div className={`min-h-full p-8 flex flex-col items-center justify-start ${
+            isDarkMode ? 'bg-gradient-to-b from-slate-900 via-indigo-950/40 to-slate-950' : 'bg-gradient-to-b from-slate-50 via-indigo-50/30 to-slate-100'
+          }`}>
             <div className="w-full max-w-3xl flex flex-col items-center text-center mt-4">
               <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-blue-500 to-cyan-400 flex items-center justify-center shadow-xl shadow-cyan-500/20 mb-3 border border-white/20">
                 <Compass size={32} className="text-white" />
               </div>
-              <h1 className="text-2xl font-bold tracking-tight text-white mb-1">Safari</h1>
-              <p className="text-xs text-slate-400 mb-8 max-w-md">
+              <h1 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-white mb-1">Safari</h1>
+              <p className="text-xs text-gray-600 dark:text-slate-400 mb-8 max-w-md">
                 Fast, private web browser. Pick a featured project or enter any URL above.
               </p>
 
               {/* Favorites Grid */}
               <div className="w-full text-left mb-8">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-4">
+                <span className="text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-slate-400 block mb-4">
                   Favorites & Featured Sites
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-4">
@@ -243,20 +247,24 @@ export default function Safari() {
                     <div
                       key={bm.id}
                       onClick={() => navigateTo(bm.url)}
-                      className="p-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-blue-500/40 transition-all cursor-pointer group flex flex-col justify-between shadow-sm hover:scale-[1.02]"
+                      className={`p-4 rounded-xl border transition-all cursor-pointer group flex flex-col justify-between shadow-sm hover:scale-[1.02] ${
+                        isDarkMode
+                          ? 'bg-white/5 hover:bg-white/10 border-white/10 hover:border-blue-500/40'
+                          : 'bg-white hover:bg-slate-50 border-slate-200 hover:border-blue-500/40'
+                      }`}
                     >
                       <div className="flex items-center gap-3 mb-2">
-                        <span className="text-2xl p-2 rounded-xl bg-black/40 border border-white/5">{bm.icon}</span>
+                        <span className="text-2xl p-2 rounded-xl bg-black/5 dark:bg-black/40 border border-black/5 dark:border-white/5">{bm.icon}</span>
                         <div className="flex flex-col truncate">
-                          <span className="text-xs font-bold text-white group-hover:text-blue-400 transition-colors truncate">
+                          <span className="text-xs font-bold text-gray-900 dark:text-white group-hover:text-blue-500 transition-colors truncate">
                             {bm.name}
                           </span>
-                          <span className="text-[10px] text-slate-400 font-mono truncate">
+                          <span className="text-[10px] text-gray-500 dark:text-slate-400 font-mono truncate">
                             {new URL(bm.url).hostname}
                           </span>
                         </div>
                       </div>
-                      <p className="text-[11px] text-slate-400 leading-relaxed line-clamp-2 mt-1">
+                      <p className="text-[11px] text-gray-600 dark:text-slate-400 leading-relaxed line-clamp-2 mt-1">
                         {bm.desc}
                       </p>
                     </div>

@@ -120,10 +120,10 @@ export default function Spotlight() {
               setQuery(e.target.value);
               setSelectedIndex(0);
             }}
-            className="flex-1 bg-transparent border-none outline-none text-base focus:ring-0 p-0 placeholder-gray-400 font-medium"
+            className="flex-1 bg-transparent border-none outline-none text-base focus:ring-0 p-0 text-gray-900 dark:text-white placeholder-gray-400 font-medium"
             autoFocus
           />
-          <span className="text-[10px] font-semibold text-gray-400 bg-black/10 dark:bg-white/10 px-2 py-0.5 rounded-md absolute right-4">
+          <span className="text-[10px] font-semibold text-gray-500 dark:text-gray-400 bg-black/10 dark:bg-white/10 px-2 py-0.5 rounded-md absolute right-4">
             ESC
           </span>
         </div>
@@ -131,7 +131,7 @@ export default function Spotlight() {
         {/* Search Feed Results */}
         <div className="max-h-[320px] overflow-y-auto flex flex-col p-1.5">
           {filtered.length === 0 ? (
-            <div className="p-4 text-xs text-gray-400 italic text-center select-none">
+            <div className="p-4 text-xs text-gray-500 dark:text-gray-400 italic text-center select-none">
               No results found for "{query}"
             </div>
           ) : (
@@ -163,7 +163,7 @@ export default function Spotlight() {
                     <div className="flex flex-col truncate">
                       <span className="text-xs font-bold truncate leading-tight">{item.name}</span>
                       <span className={`text-[10px] mt-0.5 truncate leading-none ${
-                        isSelected ? 'text-blue-100' : 'text-gray-400 dark:text-gray-500'
+                        isSelected ? 'text-blue-100' : 'text-gray-500 dark:text-gray-400'
                       }`}>
                         {item.desc}
                       </span>

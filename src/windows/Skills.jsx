@@ -69,7 +69,7 @@ export default function Skills() {
     <div className="flex-1 flex flex-col min-h-0 select-none">
       {/* Activity Monitor Header Menu Options */}
       <div className={`h-11 px-4 flex items-center gap-3 border-b shrink-0 ${
-        isDarkMode ? 'border-white/5 bg-black/10' : 'border-black/5 bg-gray-50/50'
+        isDarkMode ? 'border-white/5 bg-black/10' : 'border-black/5 bg-gray-50/70'
       }`}>
         {['cpu', 'memory', 'disk'].map((tab) => (
           <button
@@ -92,8 +92,8 @@ export default function Skills() {
       <div className="flex-1 overflow-auto min-h-0">
         <table className="w-full text-left border-collapse text-[11px]">
           <thead>
-            <tr className={`border-b text-gray-500 font-semibold sticky top-0 backdrop-blur-md z-10 ${
-              isDarkMode ? 'border-white/5 bg-zinc-900' : 'border-black/5 bg-gray-50'
+            <tr className={`border-b font-semibold sticky top-0 backdrop-blur-md z-10 ${
+              isDarkMode ? 'border-white/5 bg-zinc-900 text-gray-400' : 'border-slate-200 bg-slate-100 text-gray-700'
             }`}>
               <th className="p-2.5">Process Name</th>
               <th className="p-2.5">PID</th>
@@ -122,30 +122,30 @@ export default function Skills() {
           <tbody>
             {activeTab === 'cpu' && cpuProcesses.map((proc, idx) => (
               <tr key={idx} className={`border-b ${isDarkMode ? 'border-white/5 hover:bg-white/5' : 'border-black/5 hover:bg-black/5'}`}>
-                <td className="p-2.5 font-bold text-gray-800 dark:text-gray-200">{proc.name}</td>
-                <td className="p-2.5 text-gray-400 font-mono">{proc.pid}</td>
-                <td className="p-2.5 text-blue-500 font-bold font-mono">{proc.cpu}%</td>
-                <td className="p-2.5 font-mono">{proc.threads}</td>
-                <td className="p-2.5 font-mono">{proc.memory}</td>
+                <td className="p-2.5 font-bold text-gray-900 dark:text-gray-100">{proc.name}</td>
+                <td className="p-2.5 text-gray-600 dark:text-gray-400 font-mono">{proc.pid}</td>
+                <td className="p-2.5 text-blue-600 dark:text-blue-400 font-bold font-mono">{proc.cpu}%</td>
+                <td className="p-2.5 font-mono text-gray-700 dark:text-gray-300">{proc.threads}</td>
+                <td className="p-2.5 font-mono text-gray-700 dark:text-gray-300">{proc.memory}</td>
               </tr>
             ))}
 
             {activeTab === 'memory' && memoryProcesses.map((proc, idx) => (
               <tr key={idx} className={`border-b ${isDarkMode ? 'border-white/5 hover:bg-white/5' : 'border-black/5 hover:bg-black/5'}`}>
-                <td className="p-2.5 font-bold text-gray-800 dark:text-gray-200">{proc.name}</td>
-                <td className="p-2.5 text-gray-400 font-mono">{proc.pid}</td>
-                <td className="p-2.5 text-emerald-500 font-bold font-mono">{proc.size}</td>
-                <td className="p-2.5 font-medium">{proc.type}</td>
+                <td className="p-2.5 font-bold text-gray-900 dark:text-gray-100">{proc.name}</td>
+                <td className="p-2.5 text-gray-600 dark:text-gray-400 font-mono">{proc.pid}</td>
+                <td className="p-2.5 text-emerald-600 dark:text-emerald-400 font-bold font-mono">{proc.size}</td>
+                <td className="p-2.5 font-medium text-gray-700 dark:text-gray-300">{proc.type}</td>
               </tr>
             ))}
 
             {activeTab === 'disk' && diskProcesses.map((proc, idx) => (
               <tr key={idx} className={`border-b ${isDarkMode ? 'border-white/5 hover:bg-white/5' : 'border-black/5 hover:bg-black/5'}`}>
-                <td className="p-2.5 font-bold text-gray-800 dark:text-gray-200">{proc.name}</td>
-                <td className="p-2.5 text-gray-400 font-mono">{proc.pid}</td>
-                <td className="p-2.5 text-indigo-500 font-bold font-mono">{proc.read}</td>
-                <td className="p-2.5 text-rose-500 font-bold font-mono">{proc.write}</td>
-                <td className="p-2.5 font-medium">{proc.database || proc.tool}</td>
+                <td className="p-2.5 font-bold text-gray-900 dark:text-gray-100">{proc.name}</td>
+                <td className="p-2.5 text-gray-600 dark:text-gray-400 font-mono">{proc.pid}</td>
+                <td className="p-2.5 text-indigo-600 dark:text-indigo-400 font-bold font-mono">{proc.read}</td>
+                <td className="p-2.5 text-rose-600 dark:text-rose-400 font-bold font-mono">{proc.write}</td>
+                <td className="p-2.5 font-medium text-gray-700 dark:text-gray-300">{proc.database || proc.tool}</td>
               </tr>
             ))}
           </tbody>
@@ -154,14 +154,14 @@ export default function Skills() {
 
       {/* Resource Stats Footer Panel */}
       <div className={`h-40 border-t p-4 flex gap-6 shrink-0 ${
-        isDarkMode ? 'border-white/5 bg-zinc-950/45' : 'border-black/5 bg-gray-50/50'
+        isDarkMode ? 'border-white/5 bg-zinc-950/45' : 'border-black/5 bg-gray-50/70'
       }`}>
         {activeTab === 'cpu' && (
           <>
             {/* CPU live waveform history */}
             <div className="flex-1 flex flex-col gap-1.5 h-full">
-              <span className="text-[10px] font-bold text-gray-500 uppercase">CPU History (Active Load)</span>
-              <div className="flex-1 border rounded overflow-hidden p-1 bg-black/10 border-white/5 text-[8px] font-mono">
+              <span className="text-[10px] font-bold text-gray-600 dark:text-gray-400 uppercase">CPU History (Active Load)</span>
+              <div className="flex-1 border rounded overflow-hidden p-1 bg-black/5 dark:bg-black/10 border-black/5 dark:border-white/5 text-[8px] font-mono">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={cpuHistory}>
                     <Line 
@@ -178,7 +178,7 @@ export default function Skills() {
             </div>
 
             {/* Overall stats list */}
-            <div className="w-60 flex flex-col justify-center gap-1.5 text-[10px] font-semibold text-gray-500">
+            <div className="w-60 flex flex-col justify-center gap-1.5 text-[10px] font-semibold text-gray-600 dark:text-gray-400">
               <div className="flex justify-between">
                 <span>System load:</span>
                 <span className="text-gray-900 dark:text-gray-200">14.2%</span>
@@ -217,13 +217,13 @@ export default function Skills() {
                   </PieChart>
                 </ResponsiveContainer>
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                  <span className="text-[8px] font-bold text-gray-500 uppercase">Pressure</span>
-                  <span className="text-[10px] font-extrabold text-emerald-500 leading-none mt-0.5">Low</span>
+                  <span className="text-[8px] font-bold text-gray-600 dark:text-gray-400 uppercase">Pressure</span>
+                  <span className="text-[10px] font-extrabold text-emerald-600 dark:text-emerald-400 leading-none mt-0.5">Low</span>
                 </div>
               </div>
 
               {/* Legends */}
-              <div className="flex flex-col gap-1.5 text-[9px] text-gray-500 font-semibold">
+              <div className="flex flex-col gap-1.5 text-[9px] text-gray-600 dark:text-gray-400 font-semibold">
                 {memoryChartData.map((item, idx) => (
                   <span key={idx} className="flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: item.color }}></span>
@@ -236,8 +236,8 @@ export default function Skills() {
         )}
 
         {activeTab === 'disk' && (
-          <div className="flex-1 flex flex-col justify-center gap-2 text-[10px] text-gray-500 font-semibold">
-            <span className="text-[10px] font-bold text-gray-500 uppercase pb-1 border-b border-white/5">Storage & Packages System Metrics</span>
+          <div className="flex-1 flex flex-col justify-center gap-2 text-[10px] text-gray-600 dark:text-gray-400 font-semibold">
+            <span className="text-[10px] font-bold text-gray-600 dark:text-gray-400 uppercase pb-1 border-b border-black/5 dark:border-white/5">Storage & Packages System Metrics</span>
             <div className="grid grid-cols-2 gap-x-8 gap-y-1.5">
               <div className="flex justify-between">
                 <span>Disk Reads (MERN Stack):</span>

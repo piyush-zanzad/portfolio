@@ -268,8 +268,8 @@ export default function Contact() {
         <div className={`h-11 px-4 flex items-center justify-between border-b shrink-0 ${
           isDarkMode ? 'border-white/5 bg-black/10' : 'border-black/5 bg-gray-50/50'
         }`}>
-          <span className="text-xs font-bold text-gray-800 dark:text-gray-200">To: {activeTitle}</span>
-          <span className="text-[9px] text-blue-500 font-semibold bg-blue-500/10 px-2 py-0.5 rounded-full border border-blue-500/10">iMessage</span>
+          <span className="text-xs font-bold text-gray-900 dark:text-gray-100">To: {activeTitle}</span>
+          <span className="text-[9px] text-blue-600 dark:text-blue-400 font-semibold bg-blue-500/10 px-2 py-0.5 rounded-full border border-blue-500/20">iMessage</span>
         </div>
 
         {/* Message Bubble Feed */}
@@ -289,19 +289,19 @@ export default function Contact() {
                       ? 'bg-blue-600 text-white rounded-br-sm' 
                       : isDarkMode
                       ? 'bg-zinc-800 text-gray-200 rounded-bl-sm border border-white/5'
-                      : 'bg-gray-100 text-gray-800 rounded-bl-sm border border-black/5 shadow-inner'
+                      : 'bg-white text-gray-900 rounded-bl-sm border border-slate-200 shadow-sm'
                   }`}
                 >
                   {msg.text}
                 </div>
-                <span className="text-[8px] text-gray-400 mt-1 font-semibold">{msg.time}</span>
+                <span className="text-[8px] text-gray-500 dark:text-gray-400 mt-1 font-semibold">{msg.time}</span>
               </div>
             );
           })}
           {isSending && (
             <div className="self-start flex flex-col items-start gap-1">
               <div className={`p-2.5 rounded-2xl text-xs font-medium rounded-bl-sm border flex items-center gap-1.5 ${
-                isDarkMode ? 'bg-zinc-800 border-white/5 text-gray-400' : 'bg-gray-100 border-black/5 text-gray-500 shadow-inner'
+                isDarkMode ? 'bg-zinc-800 border-white/5 text-gray-400' : 'bg-white border-slate-200 text-gray-700 shadow-sm'
               }`}>
                 <div className="flex gap-0.5">
                   <span className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce"></span>
@@ -328,7 +328,7 @@ export default function Contact() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 className={`px-2.5 py-1.5 rounded-xl text-xs border focus:outline-none focus:border-blue-500 ${
-                  isDarkMode ? 'bg-zinc-900/60 border-white/5 text-white' : 'bg-white border-black/5 text-gray-800'
+                  isDarkMode ? 'bg-zinc-900/60 border-white/5 text-white' : 'bg-white border-slate-300 text-gray-900 placeholder:text-gray-400 shadow-sm'
                 }`}
               />
               <input 
@@ -337,7 +337,7 @@ export default function Contact() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className={`px-2.5 py-1.5 rounded-xl text-xs border focus:outline-none focus:border-blue-500 ${
-                  isDarkMode ? 'bg-zinc-900/60 border-white/5 text-white' : 'bg-white border-black/5 text-gray-800'
+                  isDarkMode ? 'bg-zinc-900/60 border-white/5 text-white' : 'bg-white border-slate-300 text-gray-900 placeholder:text-gray-400 shadow-sm'
                 }`}
               />
             </div>
@@ -349,7 +349,7 @@ export default function Contact() {
                 value={text}
                 onChange={(e) => setText(e.target.value)}
                 className={`flex-1 px-3 py-1.5 rounded-xl text-xs border focus:outline-none focus:border-blue-500 ${
-                  isDarkMode ? 'bg-zinc-900/60 border-white/5 text-white' : 'bg-white border-black/5 text-gray-800'
+                  isDarkMode ? 'bg-zinc-900/60 border-white/5 text-white' : 'bg-white border-slate-300 text-gray-900 placeholder:text-gray-400 shadow-sm'
                 }`}
               />
               <button 
@@ -366,7 +366,7 @@ export default function Contact() {
           <div className={`p-3 border-t flex flex-col gap-2 shrink-0 ${
             isDarkMode ? 'border-white/5 bg-black/10' : 'border-black/5 bg-gray-50/50'
           }`}>
-            <span className="text-[9px] font-bold uppercase tracking-wider text-gray-400">Ask GitHub Integration Bot</span>
+            <span className="text-[9px] font-bold uppercase tracking-wider text-gray-600 dark:text-gray-400">Ask GitHub Integration Bot</span>
             <div className="flex flex-wrap gap-2">
               <button
                 onClick={() => handleGithubQuery('repos')}

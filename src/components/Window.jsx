@@ -128,7 +128,7 @@ export default function Window({ id, title, children, minWidth = 450, minHeight 
       } ${
         isDarkMode 
           ? 'glass-panel-dark text-white shadow-2xl shadow-black/50 border-white/10' 
-          : 'glass-panel text-gray-800 shadow-xl shadow-black/15 border-white/30'
+          : 'glass-panel text-gray-900 shadow-2xl shadow-black/20 border-black/10'
       }`}
     >
       {/* Title Bar */}
@@ -138,7 +138,7 @@ export default function Window({ id, title, children, minWidth = 450, minHeight 
           focusWindow(id);
         }}
         className={`h-11 flex items-center px-4 select-none relative border-b shrink-0 ${
-          isDarkMode ? 'border-white/5 bg-black/10' : 'border-black/5 bg-white/10'
+          isDarkMode ? 'border-white/5 bg-black/10' : 'border-black/5 bg-gray-100/60'
         }`}
         style={{ cursor: isMaximized ? 'default' : 'grab' }}
       >
@@ -174,8 +174,8 @@ export default function Window({ id, title, children, minWidth = 450, minHeight 
         </div>
 
         {/* Window Title */}
-        <div className={`absolute inset-x-0 text-center text-sm font-medium tracking-wide select-none pointer-events-none ${
-          isDarkMode ? 'text-gray-200' : 'text-gray-700'
+        <div className={`absolute inset-x-0 text-center text-sm font-semibold tracking-wide select-none pointer-events-none ${
+          isDarkMode ? 'text-gray-200' : 'text-gray-800'
         }`}>
           {title}
         </div>

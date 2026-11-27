@@ -41,76 +41,76 @@ export default function ResumeBuilder() {
     <div className="flex-1 flex flex-col md:flex-row min-h-0 select-none">
       {/* Settings & Inputs Pane */}
       <div className={`w-full md:w-80 border-b md:border-b-0 md:border-r p-4.5 flex flex-col gap-4 overflow-y-auto shrink-0 ${
-        isDarkMode ? 'border-white/5 bg-zinc-950/20' : 'border-black/5 bg-white/30'
+        isDarkMode ? 'border-white/5 bg-zinc-950/20' : 'border-black/5 bg-white/40'
       }`}>
         <div className="flex flex-col">
-          <span className="text-xs font-bold text-purple-500 uppercase tracking-wider">Project 2 Showcase</span>
+          <span className="text-xs font-bold text-purple-600 dark:text-purple-400 uppercase tracking-wider">Project 2 Showcase</span>
           <h2 className="text-sm font-bold text-gray-900 dark:text-white my-0.5">AI Resume Builder</h2>
-          <span className="text-[10px] text-gray-400 font-mono">React, Node, Gemini API</span>
+          <span className="text-[10px] text-gray-600 dark:text-gray-400 font-mono">React, Node, Gemini API</span>
         </div>
 
         {/* Inputs */}
         <div className="flex flex-col gap-3">
-          <span className="text-[9px] font-bold uppercase tracking-wider text-gray-500">Edit Details</span>
+          <span className="text-[9px] font-bold uppercase tracking-wider text-gray-600 dark:text-gray-400">Edit Details</span>
           
           <div className="flex flex-col gap-1">
-            <label className="text-[10px] text-gray-400">Full Name</label>
+            <label className="text-[10px] text-gray-700 dark:text-gray-300 font-medium">Full Name</label>
             <input 
               name="name" 
               value={formData.name} 
               onChange={handleInputChange}
               className={`px-2 py-1 rounded text-xs border focus:outline-none focus:border-purple-500 ${
-                isDarkMode ? 'bg-black/20 border-white/5 text-white' : 'bg-white border-black/5 text-gray-800'
+                isDarkMode ? 'bg-black/20 border-white/5 text-white' : 'bg-white border-slate-300 text-gray-900 shadow-sm'
               }`}
             />
           </div>
 
           <div className="flex flex-col gap-1">
-            <label className="text-[10px] text-gray-400">Target Role</label>
+            <label className="text-[10px] text-gray-700 dark:text-gray-300 font-medium">Target Role</label>
             <input 
               name="role" 
               value={formData.role} 
               onChange={handleInputChange}
               className={`px-2 py-1 rounded text-xs border focus:outline-none focus:border-purple-500 ${
-                isDarkMode ? 'bg-black/20 border-white/5 text-white' : 'bg-white border-black/5 text-gray-800'
+                isDarkMode ? 'bg-black/20 border-white/5 text-white' : 'bg-white border-slate-300 text-gray-900 shadow-sm'
               }`}
             />
           </div>
 
           <div className="flex flex-col gap-1">
-            <label className="text-[10px] text-gray-400">Professional Summary</label>
+            <label className="text-[10px] text-gray-700 dark:text-gray-300 font-medium">Professional Summary</label>
             <textarea 
               name="summary" 
               value={formData.summary} 
               onChange={handleInputChange}
               rows={2}
               className={`px-2 py-1 rounded text-xs border focus:outline-none focus:border-purple-500 font-sans resize-none ${
-                isDarkMode ? 'bg-black/20 border-white/5 text-white' : 'bg-white border-black/5 text-gray-800'
+                isDarkMode ? 'bg-black/20 border-white/5 text-white' : 'bg-white border-slate-300 text-gray-900 shadow-sm'
               }`}
             />
           </div>
 
           <div className="flex flex-col gap-1">
-            <label className="text-[10px] text-gray-400">Work Experience / Project Prompt</label>
+            <label className="text-[10px] text-gray-700 dark:text-gray-300 font-medium">Work Experience / Project Prompt</label>
             <textarea 
               name="experience" 
               value={formData.experience} 
               onChange={handleInputChange}
               rows={3}
               className={`px-2 py-1 rounded text-xs border focus:outline-none focus:border-purple-500 font-sans resize-none ${
-                isDarkMode ? 'bg-black/20 border-white/5 text-white' : 'bg-white border-black/5 text-gray-800'
+                isDarkMode ? 'bg-black/20 border-white/5 text-white' : 'bg-white border-slate-300 text-gray-900 shadow-sm'
               }`}
             />
           </div>
 
           <div className="flex flex-col gap-1">
-            <label className="text-[10px] text-gray-400">Skills Badges</label>
+            <label className="text-[10px] text-gray-700 dark:text-gray-300 font-medium">Skills Badges</label>
             <input 
               name="skills" 
               value={formData.skills} 
               onChange={handleInputChange}
               className={`px-2 py-1 rounded text-xs border focus:outline-none focus:border-purple-500 ${
-                isDarkMode ? 'bg-black/20 border-white/5 text-white' : 'bg-white border-black/5 text-gray-800'
+                isDarkMode ? 'bg-black/20 border-white/5 text-white' : 'bg-white border-slate-300 text-gray-900 shadow-sm'
               }`}
             />
           </div>

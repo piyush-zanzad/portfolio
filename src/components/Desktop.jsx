@@ -134,8 +134,8 @@ export default function Desktop() {
               }`}
             >
               <div className="text-3xl filter drop-shadow-md select-none">{shortcut.icon}</div>
-              <span className={`text-[10px] font-bold mt-1 leading-normal filter drop-shadow select-none break-words w-full truncate ${
-                isSelected || isDarkMode ? 'text-white' : 'text-gray-900'
+              <span className={`text-[10px] font-bold mt-1 leading-normal select-none break-words w-full truncate text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] ${
+                isSelected ? 'bg-blue-600 text-white px-1.5 py-0.5 rounded shadow' : ''
               }`}>
                 {shortcut.name}
               </span>
