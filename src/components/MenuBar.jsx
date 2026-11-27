@@ -11,7 +11,8 @@ import {
   Volume2, 
   Sun as BrightnessIcon,
   RotateCcw,
-  Zap
+  Zap,
+  Power
 } from 'lucide-react';
 import { useOSStore } from '../store/useOSStore';
 
@@ -34,6 +35,24 @@ export default function MenuBar() {
   const [time, setTime] = useState(new Date());
   const [controlCenterOpen, setControlCenterOpen] = useState(false);
   const [appleMenuOpen, setAppleMenuOpen] = useState(false);
+  const [shutdownModalOpen, setShutdownModalOpen] = useState(false);
+  const [isPoweredOff, setIsPoweredOff] = useState(false);
+
+  const handleConfirmShutdown = () => {
+    try {
+      window.opener = null;
+      window.open('', '_self');
+      window.close();
+    } catch {
+      // Browser may block script-triggered tab close on user-opened tabs
+    }
+    setShutdownModalOpen(false);
+    setTimeout(() => {
+      if (!window.closed) {
+        setIsPoweredOff(true);
+      }
+    }, 150);
+  };
 
   const controlCenterRef = useRef(null);
   const appleMenuRef = useRef(null);
@@ -102,7 +121,8 @@ export default function MenuBar() {
   const isDarkMode = theme === 'dark';
 
   return (
-    <div className={`h-10 w-full fixed top-0 left-0 right-0 z-[9999] px-4 flex items-center justify-between select-none text-xs font-semibold backdrop-blur-md shadow-sm border-b transition-colors ${
+    <>
+      <div className={`h-10 w-full fixed top-0 left-0 right-0 z-[9999] px-4 flex items-center justify-between select-none text-xs font-semibold backdrop-blur-md shadow-sm border-b transition-colors ${
       isDarkMode 
         ? 'glass-menu-dark text-white border-white/5 bg-black/15' 
         : 'glass-menu text-gray-900 border-black/5 bg-white/30'
@@ -155,22 +175,16 @@ export default function MenuBar() {
               >
                 Force Reload
               </button>
-              <div className="h-px bg-white/10 dark:bg-black/20 my-1"></div>
-              <button 
-                onClick={() => { alert('Goodnight, recruiter!'); setAppleMenuOpen(false); }}
-                className="w-full text-left px-3 py-1.5 hover:bg-blue-600 hover:text-white rounded transition-colors"
-              >
-                Sleep
-              </button>
+              <div className="h-px bg-black/10 dark:bg-white/10 my-1"></div>
               <button 
                 onClick={() => { window.location.reload(); }}
-                className="w-full text-left px-3 py-1.5 hover:bg-blue-600 hover:text-white rounded transition-colors"
+                className="w-full text-left px-3 py-1.5 hover:bg-blue-600 hover:text-white rounded transition-colors cursor-pointer"
               >
                 Restart...
               </button>
               <button 
-                onClick={() => { alert('Shutting down... Goodbye!'); setAppleMenuOpen(false); }}
-                className="w-full text-left px-3 py-1.5 hover:bg-blue-600 hover:text-white rounded transition-colors"
+                onClick={() => { setAppleMenuOpen(false); setShutdownModalOpen(true); }}
+                className="w-full text-left px-3 py-1.5 hover:bg-blue-600 hover:text-white rounded transition-colors cursor-pointer"
               >
                 Shut Down...
               </button>
@@ -355,5 +369,74 @@ export default function MenuBar() {
         </button>
       </div>
     </div>
+
+    {/* Shut Down Confirmation Popup */}
+    {shutdownModalOpen && (
+      <div
+        onClick={() => setShutdownModalOpen(false)}
+        className="fixed inset-0 z-[999999] bg-black/45 backdrop-blur-sm flex items-center justify-center p-4 select-none"
+      >
+        <div
+          onClick={(e) => e.stopPropagation()}
+          className={`w-full max-w-sm rounded-2xl border p-6 shadow-2xl flex flex-col items-center text-center gap-4 animate-fade-in ${
+            isDarkMode
+              ? 'bg-zinc-900/95 border-white/10 text-white shadow-black/70'
+              : 'bg-white/95 border-slate-200 text-gray-900 shadow-black/20'
+          }`}
+        >
+          <div className="w-12 h-12 rounded-full bg-red-500/15 text-red-500 flex items-center justify-center border border-red-500/20">
+            <Power size={24} />
+          </div>
+
+          <div className="flex flex-col gap-1.5">
+            <h3 className="text-sm font-bold m-0">Close this website?</h3>
+            <p className="text-xs text-gray-600 dark:text-gray-300 leading-relaxed font-normal m-0">
+              Are you sure you want to shut down and close this tab?
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2.5 w-full mt-1">
+            <button
+              onClick={() => setShutdownModalOpen(false)}
+              className={`flex-1 py-2 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
+                isDarkMode
+                  ? 'bg-white/5 hover:bg-white/10 border-white/10 text-gray-200'
+                  : 'bg-gray-100 hover:bg-gray-200 border-slate-200 text-gray-800'
+              }`}
+            >
+              Cancel
+            </button>
+            <button
+              onClick={handleConfirmShutdown}
+              className="flex-1 py-2 rounded-lg text-xs font-semibold bg-red-600 hover:bg-red-700 text-white shadow-sm transition-colors cursor-pointer"
+            >
+              Yes
+            </button>
+          </div>
+        </div>
+      </div>
+    )}
+
+    {/* Powered Off Fallback Screen (when browser blocks window.close) */}
+    {isPoweredOff && (
+      <div className="fixed inset-0 z-[9999999] bg-black text-white flex flex-col items-center justify-center p-6 text-center gap-4 select-none">
+        <div className="w-14 h-14 rounded-full bg-zinc-900 border border-white/10 flex items-center justify-center text-zinc-400">
+          <Power size={26} />
+        </div>
+        <div className="flex flex-col gap-1">
+          <h2 className="text-base font-bold m-0">System Shut Down</h2>
+          <p className="text-xs text-zinc-400 max-w-xs leading-relaxed font-normal m-0">
+            Your browser blocked closing this tab automatically. You can close this tab manually, or turn the portfolio back on.
+          </p>
+        </div>
+        <button
+          onClick={() => setIsPoweredOff(false)}
+          className="mt-2 px-4 py-2 rounded-lg bg-white text-black hover:bg-zinc-200 text-xs font-semibold transition-colors cursor-pointer"
+        >
+          Power On
+        </button>
+      </div>
+    )}
+    </>
   );
 }
