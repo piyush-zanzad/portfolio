@@ -391,7 +391,7 @@ export default function MenuBar() {
           <div className="flex flex-col gap-1.5">
             <h3 className="text-sm font-bold m-0">Close this website?</h3>
             <p className="text-xs text-gray-600 dark:text-gray-300 leading-relaxed font-normal m-0">
-              Are you sure you want to shut down and close this tab?
+              Are you sure you want to shut down?
             </p>
           </div>
 
@@ -425,9 +425,6 @@ export default function MenuBar() {
         </div>
         <div className="flex flex-col gap-1">
           <h2 className="text-base font-bold m-0">System Shut Down</h2>
-          <p className="text-xs text-zinc-400 max-w-xs leading-relaxed font-normal m-0">
-            Your browser blocked closing this tab automatically. You can close this tab manually, or turn the portfolio back on.
-          </p>
         </div>
         <button
           onClick={() => setIsPoweredOff(false)}
