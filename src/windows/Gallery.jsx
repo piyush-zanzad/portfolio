@@ -215,13 +215,13 @@ export default function Gallery() {
   return (
     <div className="flex-1 flex min-h-0 select-none relative">
       {/* Sidebar (Photos Left Pane) */}
-      <div className={`w-48 shrink-0 flex flex-col p-3 border-r ${
+      <div className={`w-14 sm:w-48 shrink-0 flex flex-col p-2 sm:p-3 border-r ${
         isDarkMode ? 'border-white/5 bg-black/10' : 'border-black/5 bg-gray-100/50'
       }`}>
-        <span className={`text-[10px] font-bold uppercase tracking-wider px-2.5 mb-2 block ${
+        <span className={`text-[10px] font-bold uppercase tracking-wider px-1 sm:px-2.5 mb-2 block truncate ${
           isDarkMode ? 'text-gray-500' : 'text-gray-400'
         }`}>
-          Photos
+          <span className="hidden sm:inline">Photos</span>
         </span>
         <div className="flex flex-col space-y-0.5">
           {categories.map((cat) => (
@@ -231,7 +231,8 @@ export default function Gallery() {
                 setActiveCategory(cat.id);
                 setSelectedPhoto(null);
               }}
-              className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-2.5 transition-colors cursor-pointer ${
+              title={cat.name}
+              className={`w-full text-left px-2 sm:px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center justify-center sm:justify-start gap-2.5 transition-colors cursor-pointer ${
                 activeCategory === cat.id
                   ? 'bg-blue-600 text-white'
                   : isDarkMode
@@ -240,7 +241,7 @@ export default function Gallery() {
               }`}
             >
               {cat.icon}
-              {cat.name}
+              <span className="hidden sm:inline truncate">{cat.name}</span>
             </button>
           ))}
         </div>
@@ -261,7 +262,7 @@ export default function Gallery() {
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-4.5">
             {filteredMedia.map((photo) => (
               <div
                 key={photo.id}

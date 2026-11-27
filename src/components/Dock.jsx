@@ -192,12 +192,12 @@ export default function Dock() {
   const isDarkMode = theme === 'dark';
 
   return (
-    <div className="fixed bottom-3 left-0 right-0 z-[9999] flex justify-center pointer-events-none">
+    <div className="fixed bottom-2 sm:bottom-3 left-0 right-0 z-[9999] flex justify-center pointer-events-none px-2">
       <div
         ref={dockRef}
         onMouseMove={(e) => setMouseX(e.clientX)}
         onMouseLeave={() => setMouseX(null)}
-        className={`px-3 py-2.5 rounded-3xl flex items-end gap-3 pointer-events-auto transition-colors duration-300 ${
+        className={`max-w-[calc(100vw-16px)] overflow-x-auto no-scrollbar px-2 sm:px-3 py-1.5 sm:py-2.5 rounded-2xl sm:rounded-3xl flex items-end gap-1.5 sm:gap-3 pointer-events-auto transition-colors duration-300 ${
           isDarkMode ? 'glass-dock-dark bg-zinc-950/20' : 'glass-dock bg-white/25'
         }`}
       >
@@ -245,7 +245,8 @@ function DockItem({ app, mouseX, getScale, isAppRunning, onClick }) {
     setTimeout(() => setIsBouncing(false), 900); // Bounce duration
   };
 
-  const baseSize = 48; // Base width/height of dock icons (12rem equivalent)
+  const isSmallScreen = typeof window !== 'undefined' && window.innerWidth < 640;
+  const baseSize = isSmallScreen ? 36 : 48; // Responsive base width/height of dock icons
   const currentSize = baseSize * scale;
 
   return (

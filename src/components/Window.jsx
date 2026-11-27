@@ -24,14 +24,61 @@ export default function Window({ id, title, children, minWidth = 450, minHeight 
   const isMaximized = windowState.isMaximized;
   const isMinimized = windowState.isMinimized;
 
+  // Responsive calculations based on current viewport
+  const screenWidth = typeof window !== 'undefined' ? window.innerWidth : 1440;
+  const screenHeight = typeof window !== 'undefined' ? window.innerHeight : 900;
+  const isMobile = screenWidth < 768;
+
+  // Maximum allowed bounds so windows never clip outside viewport
+  const maxAvailWidth = Math.max(320, screenWidth - 16);
+  const maxAvailHeight = Math.max(300, screenHeight - 96);
+
+  const responsiveWidth = isMobile || isMaximized 
+    ? screenWidth 
+    : Math.min(windowState.size.width, maxAvailWidth);
+
+  const responsiveHeight = isMobile || isMaximized 
+    ? screenHeight - 92 
+    : Math.min(windowState.size.height, maxAvailHeight);
+
+  // Keep window inside visible bounds (safe margins: 8px left/right, 40px top, 64px bottom for dock)
+  let responsiveX = windowState.position.x;
+  let responsiveY = windowState.position.y;
+
+  if (isMobile || isMaximized) {
+    responsiveX = 0;
+    responsiveY = 40;
+  } else {
+    // Prevent right overflow
+    if (responsiveX + responsiveWidth > screenWidth - 8) {
+      responsiveX = Math.max(8, screenWidth - responsiveWidth - 8);
+    }
+    // Prevent left overflow
+    if (responsiveX < 8) {
+      responsiveX = 8;
+    }
+    // Prevent bottom overflow under dock
+    if (responsiveY + responsiveHeight > screenHeight - 64) {
+      responsiveY = Math.max(40, screenHeight - 64 - responsiveHeight);
+    }
+    // Prevent top overflow above menu bar
+    if (responsiveY < 40) {
+      responsiveY = 40;
+    }
+  }
+
   const handlePointerDown = (e) => {
     focusWindow(id);
   };
 
   const handleDragEnd = (event, info) => {
-    // Calculate new position based on drag offsets
-    const newX = windowState.position.x + info.offset.x;
-    const newY = windowState.position.y + info.offset.y;
+    // Calculate new position based on drag offsets and clamp within screen
+    let newX = responsiveX + info.offset.x;
+    let newY = responsiveY + info.offset.y;
+
+    newX = Math.max(8, Math.min(newX, screenWidth - responsiveWidth - 8));
+    newY = Math.max(40, Math.min(newY, screenHeight - responsiveHeight - 64));
+
     updateWindowPosition(id, newX, newY);
   };
 
@@ -44,14 +91,12 @@ export default function Window({ id, title, children, minWidth = 450, minHeight 
       initial={{ scale: 0.9, opacity: 0 }}
       animate={
         isMinimized
-          ? { scale: 0.2, y: window.innerHeight, x: window.innerWidth / 2 - 200, opacity: 0 }
-          : isMaximized
-          ? { x: 0, y: 40, width: '100vw', height: 'calc(100vh - 92px)', scale: 1, opacity: 1 }
+          ? { scale: 0.2, y: screenHeight, x: screenWidth / 2 - 100, opacity: 0 }
           : { 
-              x: windowState.position.x, 
-              y: windowState.position.y, 
-              width: windowState.size.width, 
-              height: windowState.size.height, 
+              x: responsiveX, 
+              y: responsiveY, 
+              width: responsiveWidth, 
+              height: responsiveHeight, 
               scale: 1, 
               opacity: 1 
             }
@@ -63,19 +108,19 @@ export default function Window({ id, title, children, minWidth = 450, minHeight 
         position: 'absolute',
         left: 0,
         top: 0,
-        minWidth: isMaximized ? '100vw' : minWidth,
-        minHeight: isMaximized ? 'calc(100vh - 92px)' : minHeight,
+        maxWidth: '100vw',
+        maxHeight: 'calc(100vh - 40px)',
       }}
-      drag={!isMaximized}
+      drag={!isMaximized && !isMobile}
       dragControls={dragControls}
       dragListener={false} // Only drag by the title bar
       dragMomentum={false}
       dragElastic={0}
       dragConstraints={{
-        left: -200,
-        right: window.innerWidth - 100,
-        top: 0,
-        bottom: window.innerHeight - 150
+        left: 8,
+        right: Math.max(8, screenWidth - responsiveWidth - 8),
+        top: 40,
+        bottom: Math.max(40, screenHeight - responsiveHeight - 64)
       }}
       onDragEnd={handleDragEnd}
       className={`rounded-xl overflow-hidden flex flex-col pointer-events-auto border select-none ${

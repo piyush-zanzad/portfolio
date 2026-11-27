@@ -95,6 +95,25 @@ export const useOSStore = create((set, get) => {
       const { windows, maxZIndex } = get();
       const newZIndex = maxZIndex + 1;
       
+      const currentWin = windows[id];
+      const screenW = typeof window !== 'undefined' ? window.innerWidth : 1440;
+      const screenH = typeof window !== 'undefined' ? window.innerHeight : 900;
+      const isMobile = screenW < 768;
+
+      let pos = currentWin?.position ? { ...currentWin.position } : { x: 80, y: 80 };
+      if (isMobile) {
+        pos = { x: 0, y: 40 };
+      } else if (currentWin) {
+        const winW = Math.min(currentWin.size.width, screenW - 16);
+        const winH = Math.min(currentWin.size.height, screenH - 96);
+        if (pos.x + winW > screenW - 8 || pos.x < 8) {
+          pos.x = Math.max(8, Math.floor((screenW - winW) / 2));
+        }
+        if (pos.y + winH > screenH - 64 || pos.y < 40) {
+          pos.y = Math.max(40, Math.floor((screenH - winH) / 2) - 10);
+        }
+      }
+
       set({
         windows: {
           ...windows,
@@ -102,6 +121,7 @@ export const useOSStore = create((set, get) => {
             ...windows[id],
             isOpen: true,
             isMinimized: false,
+            position: pos,
             zIndex: newZIndex,
           },
         },

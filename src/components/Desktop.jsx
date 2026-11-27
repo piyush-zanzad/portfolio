@@ -119,7 +119,7 @@ export default function Desktop() {
       ></div>
 
       {/* Desktop Folder Shortcuts (macOS Style on Right Edge) */}
-      <div className="absolute top-14 right-4 z-10 flex flex-col gap-6 items-end pointer-events-auto">
+      <div className="absolute top-14 right-2 sm:right-4 z-10 flex flex-col gap-3 sm:gap-6 items-end pointer-events-auto">
         {desktopShortcuts.map((shortcut) => {
           const isSelected = selectedIcon === shortcut.id;
           return (
@@ -127,7 +127,7 @@ export default function Desktop() {
               key={shortcut.id}
               onClick={() => handleShortcutClick(shortcut.id)}
               onDoubleClick={() => handleShortcutDoubleClick(shortcut.id)}
-              className={`flex flex-col items-center justify-center p-2.5 rounded-xl border border-transparent w-20 text-center cursor-pointer transition-all hover:bg-white/10 dark:hover:bg-white/5 ${
+              className={`flex flex-col items-center justify-center p-1.5 sm:p-2.5 rounded-xl border border-transparent w-16 sm:w-20 text-center cursor-pointer transition-all hover:bg-white/10 dark:hover:bg-white/5 ${
                 isSelected 
                   ? 'bg-blue-600/35 border-blue-400/40 shadow-inner' 
                   : ''

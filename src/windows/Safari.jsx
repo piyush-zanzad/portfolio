@@ -238,7 +238,7 @@ export default function Safari() {
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-4">
                   Favorites & Featured Sites
                 </span>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-4">
                   {bookmarks.map((bm) => (
                     <div
                       key={bm.id}

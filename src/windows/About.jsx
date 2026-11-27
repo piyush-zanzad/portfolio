@@ -45,20 +45,21 @@ export default function About() {
   return (
     <div className="flex-1 flex min-h-0">
       {/* Sidebar (Finder Left Pane) */}
-      <div className={`w-48 shrink-0 flex flex-col p-3 border-r ${
+      <div className={`w-14 sm:w-48 shrink-0 flex flex-col p-2 sm:p-3 border-r ${
         isDarkMode ? 'border-white/5 bg-black/10' : 'border-black/5 bg-gray-100/50'
       }`}>
-        <span className={`text-[10px] font-bold uppercase tracking-wider px-2.5 mb-2 block ${
+        <span className={`text-[10px] font-bold uppercase tracking-wider px-1 sm:px-2.5 mb-2 block truncate ${
           isDarkMode ? 'text-gray-500' : 'text-gray-400'
         }`}>
-          Categories
+          <span className="hidden sm:inline">Categories</span>
         </span>
         <div className="flex flex-col space-y-0.5">
           {menuItems.map((item) => (
             <button
               key={item.id}
               onClick={() => setActiveTab(item.id)}
-              className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-2.5 transition-colors ${
+              title={item.name}
+              className={`w-full text-left px-2 sm:px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center justify-center sm:justify-start gap-2.5 transition-colors ${
                 activeTab === item.id
                   ? 'bg-blue-600 text-white'
                   : isDarkMode
@@ -67,7 +68,7 @@ export default function About() {
               }`}
             >
               {item.icon}
-              {item.name}
+              <span className="hidden sm:inline truncate">{item.name}</span>
             </button>
           ))}
         </div>
@@ -107,7 +108,7 @@ export default function About() {
             <div className="h-px bg-white/10 dark:bg-black/10"></div>
 
             {/* Quick Metrics */}
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
               <div className={`p-4 rounded-xl border flex flex-col items-center justify-center text-center ${
                 isDarkMode ? 'bg-zinc-900/40 border-white/5' : 'bg-white/60 border-black/5 shadow-sm'
               }`}>

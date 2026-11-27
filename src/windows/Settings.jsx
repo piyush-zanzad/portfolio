@@ -31,20 +31,21 @@ export default function Settings() {
   return (
     <div className="flex-1 flex min-h-0 select-none">
       {/* Sidebar Panel */}
-      <div className={`w-48 shrink-0 flex flex-col p-3 border-r ${
+      <div className={`w-14 sm:w-48 shrink-0 flex flex-col p-2 sm:p-3 border-r ${
         isDarkMode ? 'border-white/5 bg-black/10' : 'border-black/5 bg-gray-100/50'
       }`}>
-        <span className={`text-[10px] font-bold uppercase tracking-wider px-2.5 mb-2 block ${
+        <span className={`text-[10px] font-bold uppercase tracking-wider px-1 sm:px-2.5 mb-2 block truncate ${
           isDarkMode ? 'text-gray-500' : 'text-gray-400'
         }`}>
-          System Settings
+          <span className="hidden sm:inline">System Settings</span>
         </span>
         <div className="flex flex-col space-y-0.5">
           {menuItems.map((item) => (
             <button
               key={item.id}
               onClick={() => setActiveTab(item.id)}
-              className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-2.5 transition-colors ${
+              title={item.name}
+              className={`w-full text-left px-2 sm:px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center justify-center sm:justify-start gap-2.5 transition-colors ${
                 activeTab === item.id
                   ? 'bg-blue-600 text-white'
                   : isDarkMode
@@ -53,7 +54,7 @@ export default function Settings() {
               }`}
             >
               {item.icon}
-              {item.name}
+              <span className="hidden sm:inline truncate">{item.name}</span>
             </button>
           ))}
         </div>
@@ -111,7 +112,7 @@ export default function Settings() {
             <h2 className="text-sm font-bold uppercase tracking-wider text-gray-500 my-0 mb-1">Desktop Wallpaper</h2>
             <p className="text-xs text-gray-400">Choose from abstract gradient themes or official styles:</p>
 
-            <div className="grid grid-cols-2 gap-3.5 mt-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mt-2">
               {wallpaperOptions.map((opt) => (
                 <button
                   key={opt.id}
