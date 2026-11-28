@@ -197,7 +197,7 @@ export default function Dock() {
         ref={dockRef}
         onMouseMove={(e) => setMouseX(e.clientX)}
         onMouseLeave={() => setMouseX(null)}
-        className={`max-w-[calc(100vw-16px)] overflow-x-auto no-scrollbar px-2 sm:px-3 py-1.5 sm:py-2.5 rounded-2xl sm:rounded-3xl flex items-end gap-1.5 sm:gap-3 pointer-events-auto transition-colors duration-300 ${
+        className={`max-w-[calc(100vw-16px)] max-[420px]:overflow-x-auto min-[421px]:overflow-visible no-scrollbar px-2 sm:px-3 py-1.5 sm:py-2 rounded-2xl sm:rounded-3xl flex items-end gap-1.5 sm:gap-3 pointer-events-auto transition-colors duration-300 ${
           isDarkMode ? 'glass-dock-dark bg-zinc-950/20' : 'glass-dock bg-white/25'
         }`}
       >
@@ -211,6 +211,7 @@ export default function Dock() {
               mouseX={mouseX}
               getScale={getScale}
               isAppRunning={isAppRunning}
+              isDarkMode={isDarkMode}
               onClick={() => openWindow(app.id)}
             />
           );
@@ -221,7 +222,7 @@ export default function Dock() {
 }
 
 // Inner Component to get Ref bounds and compute coordinates
-function DockItem({ app, mouseX, getScale, isAppRunning, onClick }) {
+function DockItem({ app, mouseX, getScale, isAppRunning, isDarkMode, onClick }) {
   const itemRef = useRef(null);
   const [scale, setScale] = useState(1);
   const [isHovered, setIsHovered] = useState(false);
@@ -255,17 +256,22 @@ function DockItem({ app, mouseX, getScale, isAppRunning, onClick }) {
       onClick={handleClick}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="flex flex-col items-center justify-end relative cursor-pointer group"
+      className="flex flex-col items-center justify-end relative cursor-pointer group shrink-0"
       style={{
         width: `${currentSize}px`,
-        height: `${currentSize + 10}px`,
-        marginBottom: `${(currentSize - baseSize) / 2}px`,
-        transition: 'width 0.1s ease-out, height 0.1s ease-out, margin-bottom 0.1s ease-out',
+        height: `${currentSize + 8}px`,
+        transition: 'width 0.1s ease-out, height 0.1s ease-out',
       }}
     >
       {/* Tooltip */}
       {isHovered && (
-        <div className="absolute -top-10 px-2.5 py-1 rounded-md text-[10px] font-semibold bg-zinc-900/90 text-white border border-zinc-700/50 backdrop-blur-md shadow-lg pointer-events-none select-none animate-fade-in shrink-0 whitespace-nowrap">
+        <div
+          className={`absolute -top-9 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-md text-[11px] font-semibold backdrop-blur-md shadow-lg border pointer-events-none select-none z-50 whitespace-nowrap ${
+            isDarkMode
+              ? 'bg-zinc-900/95 text-white border-white/15'
+              : 'bg-white/95 text-gray-900 border-black/10'
+          }`}
+        >
           {app.name}
         </div>
       )}
