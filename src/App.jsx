@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { useOSStore } from './store/useOSStore';
 import MenuBar from './components/MenuBar';
 import Desktop from './components/Desktop';
@@ -58,6 +59,9 @@ export default function App() {
 
       {/* Apple Boot & Fullscreen Prompt Screen */}
       {isBooting && <BootScreen onComplete={() => setIsBooting(false)} />}
+
+      {/* Vercel Web Analytics */}
+      <Analytics />
     </div>
   );
 }
